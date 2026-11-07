@@ -1,0 +1,10 @@
+numpy>=1.26
+opencv-python-headless>=4.8
+torch>=2.2
+onnx>=1.15
+onnxruntime>=1.17
+PyYAML>=6.0
+matplotlib>=3.8
+pandas>=2.1
+evo>=1.28
+nbformat>=5.9

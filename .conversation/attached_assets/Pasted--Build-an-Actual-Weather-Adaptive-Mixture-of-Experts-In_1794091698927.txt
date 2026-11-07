@@ -1,0 +1,578 @@
+# Build an Actual Weather-Adaptive Mixture-of-Experts Integration with ORB-SLAM2
+
+Act as a senior robotics engineer, computer vision researcher and C++/PyTorch developer.
+
+I want you to build a complete, executable research benchmarking project integrating a genuinely trained Weather-Adaptive Mixture-of-Experts (MoE) neural network directly into the original ORB-SLAM2 visual SLAM system.
+
+This is an experimental research implementation, not a frontend demo.
+
+**ABSOLUTE REQUIREMENT: The SLAM algorithm must actually execute on real image sequences. The MoE must actually perform neural network inference. All latency, accuracy and tracking results must be measured from real executions.**
+
+Do not produce mock results, simulated outputs, placeholder APIs, hardcoded performance numbers or rule-based weather classification.
+
+---
+
+# 1. Research objective
+
+Investigate whether a learned, weather-conditioned sparse Mixture-of-Experts front end can improve the tracking robustness of ORB-SLAM2 under adverse environmental conditions.
+
+Compare:
+
+1. Original, unmodified ORB-SLAM2.
+2. ORB-SLAM2 with an integrated trained Weather-Adaptive MoE front end.
+
+The objective is to evaluate:
+
+- Tracking accuracy.
+- Camera localization robustness.
+- Frame processing latency.
+- Expert inference overhead.
+- FPS and computational efficiency.
+- Expert routing behaviour.
+- Performance under different weather conditions.
+
+The output must be suitable for presenting to a university research supervisor and teammates.
+
+Do not call this a complete 3D Gaussian Splatting SLAM system. This experiment validates the MoE front end using ORB-SLAM2. Gaussian Splatting and Information Bottleneck integration belong to a later Amari-SLAM stage.
+
+# 2. Use the actual ORB-SLAM2 implementation
+
+Repository:
+
+https://github.com/raulmur/ORB_SLAM2
+
+Requirements:
+
+- Clone the original upstream repository.
+- Build its actual C++ implementation.
+- Retain its original tracking, local mapping, loop closing and bundle adjustment.
+- Use its actual RGB-D tracking pipeline.
+- Create an untouched baseline build.
+- Create a separately modified MoE-enabled build.
+- Maintain identical camera calibration, ORB settings, sequences and evaluation procedures.
+
+Do not substitute ORB-SLAM2 with:
+- A Python ORB feature detector.
+- OpenCV optical flow.
+- A custom visual odometry implementation.
+- A third-party SLAM REST API.
+- A simplified trajectory simulator.
+
+If the environment cannot compile ORB-SLAM2, report the exact dependency or compilation problem. Do not replace the requested system with a fake alternative.
+
+Implement a headless execution mode if the environment has no graphical display. Disabling visualization is acceptable; disabling SLAM tracking or mapping is not.
+
+# 3. Dataset
+
+Use the TUM RGB-D dataset.
+
+Initial sequence:
+
+`rgbd_dataset_freiburg1_xyz`
+
+Use:
+- RGB images.
+- Registered depth images.
+- Camera calibration.
+- Original timestamps.
+- Ground-truth camera trajectory.
+
+Use the original TUM ground truth for trajectory evaluation.
+
+Implement:
+- Dataset downloading or local dataset path configuration.
+- RGB/depth timestamp association.
+- Dataset validation.
+- Sequence replay.
+- Consistent timestamp handling.
+
+Support a user-provided dataset path so the experiment can run without downloading everything again.
+
+Generate controlled adverse-weather test sequences from the actual TUM RGB images:
+
+1. Clean.
+2. Rain.
+3. Snow.
+4. Fog/haze.
+5. Low-light/noise.
+6. Motion blur.
+7. Compound conditions such as rain + low light.
+
+Important distinction:
+
+These are synthetically degraded versions of real recorded camera frames. The underlying camera poses and scene geometry remain unchanged. Label the results as synthetic-weather experiments, not real-world weather experiments.
+
+Keep the original depth images and ground-truth poses unchanged.
+
+Use deterministic random seeds and document augmentation parameters.
+
+# 4. Build a REAL neural Mixture-of-Experts model
+
+Use PyTorch.
+
+Implement a learned MoE architecture consisting of:
+
+A. Shared lightweight convolutional encoder.
+
+B. A trainable gating network.
+
+C. Five independently parameterized experts:
+
+- Expert 0: Clean scene.
+- Expert 1: Rain and snow.
+- Expert 2: Fog and haze.
+- Expert 3: Low-light and sensor noise.
+- Expert 4: Motion blur and lens artifacts.
+
+Each expert should predict a spatial feature-reliability map.
+
+The router should predict expert probabilities from the actual incoming image.
+
+Use differentiable sparse Top-2 gating:
+
+`gate_probabilities = softmax(router(shared_features))`
+
+`selected_experts = topk(gate_probabilities, k=2)`
+
+Only execute the two selected expert networks at inference.
+
+DO NOT:
+- Use if/else statements to identify weather.
+- Assign fixed expert weights.
+- Manually define which expert activates for rain.
+- Hardcode routing based on filenames.
+- Pretend an expert was activated without neural inference.
+- Run all five experts and call that sparse Top-2 execution.
+
+The router must learn its routing decisions during training.
+
+Compound degradation examples should allow two experts to activate simultaneously.
+
+# 5. Genuine model training
+
+Create a training pipeline using actual TUM RGB frames.
+
+Generate paired clean and degraded images.
+
+Train the router using the known degradation labels from the augmentation pipeline.
+
+Train the expert reliability heads using feature repeatability supervision:
+
+1. Extract ORB keypoints and descriptors from clean frames.
+2. Extract ORB keypoints and descriptors from their degraded counterparts.
+3. Match corresponding features using spatial proximity and descriptor consistency.
+4. Generate reliability targets indicating which degraded-image features remain repeatable.
+5. Train expert heads to predict spatial reliability.
+
+Use separate training and held-out validation/test frame ranges. Do not randomly mix adjacent frames into all splits.
+
+Implement:
+- Training dataset.
+- Validation dataset.
+- Training loop.
+- Router loss.
+- Expert reliability loss.
+- Checkpoint saving.
+- Validation metrics.
+- Loss curves.
+- Model checkpoint loading.
+
+Use a lightweight CNN architecture suitable for low-latency inference.
+
+The network must actually be trained. Do not load an unrelated pretrained model and claim it is the proposed MoE.
+
+Allow CUDA when available and CPU otherwise.
+
+Save:
+`models/weather_moe.pt`
+
+Also save the training history and configuration.
+
+# 6. Integrate MoE DIRECTLY into ORB-SLAM2
+
+This is the most important implementation requirement.
+
+The inference pipeline must execute inside the actual C++ ORB-SLAM2 process.
+
+Do not put a Python Flask server, REST endpoint, external API or separately simulated preprocessing stage between the images and SLAM.
+
+Use ONNX Runtime C++ for deployment.
+
+Export:
+
+- Shared encoder + router ONNX model.
+- Five individual expert ONNX models.
+
+The runtime should:
+
+1. Receive the actual grayscale frame used by ORB-SLAM2.
+2. Run the shared encoder and learned router.
+3. Identify the two highest-probability experts.
+4. Invoke only those two expert ONNX models.
+5. Fuse their predicted reliability maps using learned routing weights.
+6. Return the resulting spatial reliability map to the ORB feature extractor.
+
+Integrate this into the original ORB-SLAM2 feature-extraction pipeline.
+
+Preferred integration point: ORB-SLAM2's ORBextractor implementation.
+
+At each candidate ORB keypoint:
+
+- Sample the neural reliability map.
+- Adjust keypoint response using its predicted reliability.
+- Optionally discard keypoints below a configurable confidence threshold.
+- Continue with the original ORB feature and descriptor pipeline.
+
+Do not replace ORB descriptors with arbitrary CNN features.
+
+Do not restore or modify the incoming image as the primary integration strategy. The purpose is confidence-aware feature selection.
+
+Create a reusable C++ module:
+
+`WeatherMoE.h`
+
+`WeatherMoE.cc`
+
+Add model loading, inference, Top-2 routing, confidence-map generation and timing instrumentation.
+
+Load ONNX models once during system initialization. Never reload them for every frame.
+
+Add configuration options:
+
+`WeatherMoE.Enable`
+
+`WeatherMoE.ModelDirectory`
+
+`WeatherMoE.InputWidth`
+
+`WeatherMoE.InputHeight`
+
+`WeatherMoE.ConfidenceThreshold`
+
+Ensure that the vanilla baseline has no MoE inference overhead.
+
+If CUDA ONNX Runtime is available, support it. Otherwise use CPU and report which execution provider was actually used.
+
+# 7. Benchmark experiments
+
+Run both versions on identical sequences and identical frames.
+
+Experiment matrix:
+
+| Experiment | SLAM | Input |
+|---|---|---|
+| E1 | Vanilla ORB-SLAM2 | Clean |
+| E2 | Vanilla ORB-SLAM2 | Rain |
+| E3 | Vanilla ORB-SLAM2 | Fog |
+| E4 | Vanilla ORB-SLAM2 | Low light |
+| E5 | Vanilla ORB-SLAM2 | Blur |
+| E6 | MoE ORB-SLAM2 | Clean |
+| E7 | MoE ORB-SLAM2 | Rain |
+| E8 | MoE ORB-SLAM2 | Fog |
+| E9 | MoE ORB-SLAM2 | Low light |
+| E10 | MoE ORB-SLAM2 | Blur |
+| E11 | MoE ORB-SLAM2 | Compound conditions |
+
+Run all experiments where technically possible.
+
+Every result must originate from an actual execution of the corresponding SLAM binary.
+
+If tracking fails, record the failure. Do not invent a trajectory or fill missing metrics.
+
+# 8. Measure actual latency and deployment performance
+
+Instrument the C++ implementation using `std::chrono::steady_clock`.
+
+Measure independently:
+
+- Total image-to-pose tracking latency.
+- Shared encoder latency.
+- Router latency.
+- Expert 1 inference latency.
+- Expert 2 inference latency.
+- Total MoE inference latency.
+- ORB feature extraction latency.
+- Total sequence processing time.
+
+Record per-frame measurements.
+
+Do not use artificial delays, estimated latency or Python-only model timing as a substitute for actual deployment inference.
+
+Create a JSONL or CSV log containing:
+
+- Frame number.
+- Timestamp.
+- Tracking state.
+- Number of ORB keypoints.
+- Number of successful matches/inliers.
+- Tracked map points.
+- Selected expert IDs.
+- Selected expert weights.
+- Router inference time.
+- Expert inference time.
+- Total MoE time.
+- Total tracking time.
+
+Report:
+
+- Mean latency.
+- Median latency.
+- P90 latency.
+- P95 latency.
+- P99 latency.
+- Maximum latency.
+- Mean FPS.
+- MoE overhead compared with baseline.
+- Peak memory usage.
+- GPU memory usage when available.
+
+Distinguish tracking-thread latency from full sequence processing wall time. ORB-SLAM2's mapping and loop-closing threads operate asynchronously, so do not misrepresent their timing.
+
+# 9. Tracking and trajectory evaluation
+
+Use ORB-SLAM2's actual trajectory export.
+
+Evaluate against the original TUM ground-truth trajectory.
+
+Use the `evo` evaluation toolkit or an equivalent validated trajectory evaluator.
+
+Calculate:
+
+- Absolute Trajectory Error (ATE) RMSE.
+- ATE mean.
+- ATE median.
+- ATE maximum.
+- Relative Pose Error (RPE) translational.
+- RPE rotational.
+- Percentage of frames successfully tracked.
+- Number of tracking-loss events.
+- Number of successful relocalizations.
+- Trajectory coverage.
+
+Use proper timestamp association and rigid trajectory alignment.
+
+Because the experiment uses RGB-D with metric depth, do not automatically apply scale correction during ATE alignment.
+
+If the estimated trajectory is missing or insufficient, mark the metric unavailable.
+
+Do not invent metric values when a run fails.
+
+Remember: ORB-SLAM2 produces a sparse reconstruction. Do not claim PSNR, SSIM, LPIPS or dense 3DGS reconstruction improvements from this experiment.
+
+# 10. Visualizations and report
+
+Generate actual plots from the recorded experimental outputs:
+
+1. Baseline vs MoE ATE comparison.
+2. Baseline vs MoE latency comparison.
+3. FPS comparison.
+4. P50/P95/P99 latency distribution.
+5. Weather-condition performance comparison.
+6. Expert routing distribution.
+7. Per-frame expert weights.
+8. Feature count and inlier count across frames.
+9. Ground-truth vs estimated trajectory.
+10. Training and validation loss curves.
+
+Use actual logged values. Never populate graphs with manually selected example numbers.
+
+Create:
+
+`results/summary.csv`
+
+`results/frame_logs/`
+
+`results/trajectories/`
+
+`results/plots/`
+
+`results/report.md`
+
+The report should explicitly state:
+- Hardware.
+- Software versions.
+- Dataset and sequence.
+- Training configuration.
+- Model architecture.
+- Experimental methodology.
+- Actual measured results.
+- Failed or incomplete runs.
+- Limitations.
+- Whether MoE improves accuracy, latency or both.
+
+# 11. Deployment considerations
+
+Provide a real deployment-oriented C++ implementation.
+
+Requirements:
+
+- ONNX model loaded at initialization.
+- Persistent inference sessions.
+- Sparse expert execution.
+- Configurable CPU/CUDA backend.
+- No network dependency.
+- No inference API.
+- No Python process required during deployment.
+- Configurable model paths.
+- Configurable confidence threshold.
+- Per-frame logging.
+- Graceful handling of inference/model loading failures.
+
+Provide a headless RGB-D dataset deployment command.
+
+If possible, also provide a live RGB-D camera input adapter using the same ORB-SLAM2 `TrackRGBD` interface. Do not fake camera input if hardware is unavailable.
+
+Include an architecture diagram illustrating:
+
+RGB-D Frames → Shared Encoder → Learned Router → Top-2 Experts → Confidence Fusion → ORB Feature Extraction → ORB-SLAM2 Tracking → Pose Estimation → Mapping and Loop Closure.
+
+# 12. Required project structure
+
+Create a clean project:
+
+```text
+weather-adaptive-orbslam/
+│
+├── ORB_SLAM2/
+│   └── Actual patched ORB-SLAM2 source
+│
+├── moe/
+│   ├── model.py
+│   ├── encoder.py
+│   ├── router.py
+│   ├── experts.py
+│   ├── losses.py
+│   ├── dataset.py
+│   └── augmentations.py
+│
+├── cpp/
+│   ├── WeatherMoE.h
+│   ├── WeatherMoE.cc
+│   └── benchmark_logging.h
+│
+├── scripts/
+│   ├── setup_environment.sh
+│   ├── download_dataset.sh
+│   ├── prepare_dataset.py
+│   ├── train_moe.py
+│   ├── export_onnx.py
+│   ├── build_orbslam2.sh
+│   ├── run_benchmark.py
+│   └── evaluate.py
+│
+├── models/
+│
+├── configs/
+│   ├── training.yaml
+│   └── benchmark.yaml
+│
+├── notebooks/
+│   └── weather_moe_orbslam2.ipynb
+│
+├── results/
+│   ├── frame_logs/
+│   ├── trajectories/
+│   └── plots/
+│
+├── Dockerfile
+├── requirements.txt
+└── README.md
+```
+
+The notebook must be a genuine executable `.ipynb` file.
+
+It should call the actual project scripts and show:
+1. Environment verification.
+2. Dataset preparation.
+3. Training.
+4. Training curves.
+5. ONNX export.
+6. ORB-SLAM2 compilation.
+7. Baseline execution.
+8. MoE execution.
+9. Trajectory evaluation.
+10. Latency analysis.
+11. Expert routing visualization.
+12. Final comparison.
+
+Do not duplicate a fake implementation inside the notebook. It must use the same source files as the command-line benchmark.
+
+# 13. Reproducibility
+
+Provide a single experiment configuration file.
+
+Record:
+- ORB-SLAM2 commit hash.
+- Python and PyTorch versions.
+- OpenCV version.
+- ONNX Runtime version.
+- Compiler version.
+- CUDA availability.
+- GPU model.
+- CPU model.
+- Dataset sequence.
+- Random seed.
+- Model checkpoint hash.
+- ONNX model hashes.
+- Experiment configuration.
+
+Provide commands to reproduce every experiment.
+
+# 14. Acceptance criteria
+
+The project is not complete until the following are satisfied:
+
+[ ] Original ORB-SLAM2 actually compiles.
+
+[ ] Original ORB-SLAM2 successfully processes the TUM RGB-D sequence.
+
+[ ] Actual camera trajectory is exported.
+
+[ ] Ground-truth ATE/RPE evaluation works.
+
+[ ] PyTorch MoE training executes on actual image data.
+
+[ ] Router learns from training data.
+
+[ ] Experts have separately trained parameters.
+
+[ ] Top-2 expert selection is learned, not hardcoded.
+
+[ ] Only selected experts execute during inference.
+
+[ ] ONNX models are exported and loaded in C++.
+
+[ ] MoE is actually integrated into ORB-SLAM2's feature-extraction pipeline.
+
+[ ] MoE-enabled ORB-SLAM2 processes the same sequence.
+
+[ ] Per-frame inference and tracking latency are measured in C++.
+
+[ ] Baseline and MoE results are compared fairly.
+
+[ ] Notebook executes the actual experiment scripts.
+
+[ ] Results are generated from real runs, not fabricated.
+
+# 15. Execution instructions
+
+Do not just generate a README and stop.
+
+Start by inspecting the environment and creating the project.
+
+Implement the system in stages, actually execute commands, fix compilation errors and test the complete pipeline.
+
+Prioritize a complete working RGB-D benchmark over optional features.
+
+If Replit cannot compile the native ORB-SLAM2 dependencies, still create the complete source code, Docker environment and local execution instructions. Clearly report which parts have been compiled and executed versus which remain unverified.
+
+At the end, give me:
+
+1. Exact commands to train the MoE.
+2. Exact commands to build ORB-SLAM2.
+3. Exact commands to run baseline and MoE experiments.
+4. Exact commands to generate the comparison report.
+5. Paths to the generated `.py`, `.cpp`, `.ipynb` and configuration files.
+6. Actual experiment results, only if the corresponding experiment was successfully executed.
+
+**Final rule: Never sacrifice scientific validity to make the demo look successful. A genuine negative result is better than a fabricated improvement.**

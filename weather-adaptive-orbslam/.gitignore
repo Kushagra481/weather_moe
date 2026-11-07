@@ -1,0 +1,15 @@
+data/
+models/*.pt
+models/*.onnx
+results/frame_logs/*
+results/trajectories/*
+results/plots/*
+results/run_metadata/
+ORB_SLAM2/build/
+ORB_SLAM2/lib/
+ORB_SLAM2/Examples/RGB-D/rgbd_tum
+ORB_SLAM2_moe/
+__pycache__/
+*.py[cod]
+.venv/
+.cache/

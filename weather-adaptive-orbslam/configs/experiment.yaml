@@ -1,0 +1,62 @@
+project:
+  seed: 2026
+  name: weather-adaptive-orbslam2
+
+dataset:
+  root: data/rgbd_dataset_freiburg1_xyz
+  sequence: rgbd_dataset_freiburg1_xyz
+  download_url: https://cvg.cit.tum.de/rgbd/dataset/freiburg1/rgbd_dataset_freiburg1_xyz.tgz
+  association_max_delta: 0.02
+  split:
+    train_end: 0.70
+    validation_end: 0.85
+
+augmentation:
+  seed: 2026
+  fog_alpha: 0.42
+  fog_airlight: 210
+  rain_streaks: 650
+  snow_flakes: 500
+  low_light_gamma: 2.0
+  gaussian_noise_std: 12.0
+  motion_blur_kernel: 9
+  conditions:
+    - clean
+    - rain
+    - snow
+    - fog
+    - low_light
+    - motion_blur
+    - rain_low_light
+
+model:
+  input_width: 320
+  input_height: 240
+  encoder_channels: 32
+  experts: 5
+  top_k: 2
+  confidence_threshold: 0.05
+
+training:
+  epochs: 10
+  batch_size: 8
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  max_frames: 512
+  workers: 0
+  device: auto
+
+benchmark:
+  max_frames: 0
+  headless: true
+  run_conditions:
+    - clean
+    - rain
+    - fog
+    - low_light
+    - motion_blur
+    - rain_low_light
+  baseline_executable: ORB_SLAM2/Examples/RGB-D/rgbd_tum
+  moe_executable: ORB_SLAM2_moe/Examples/RGB-D/rgbd_tum
+  onnx_execution_provider: CPUExecutionProvider
+  output_root: results

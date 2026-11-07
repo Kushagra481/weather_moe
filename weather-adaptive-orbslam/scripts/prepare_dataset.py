@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Validate TUM RGB-D data, associate timestamps, and build fixed-seed variants."""
 import argparse
+import hashlib
+import json
 import shutil
 import tarfile
 import urllib.request
 from pathlib import Path
 
 import cv2
+import numpy as np
 import yaml
 
 from moe.augmentations import degrade, iter_conditions
@@ -69,6 +72,9 @@ def write_association(source: Path, max_delta: float) -> Path:
 def copy_unchanged(source: Path, destination: Path):
     destination.parent.mkdir(parents=True, exist_ok=True)
     if destination.exists():
+        if not source.samefile(destination):
+            if hashlib.sha256(source.read_bytes()).digest() != hashlib.sha256(destination.read_bytes()).digest():
+                raise FileExistsError(f"Existing output differs from original: {destination}; use a fresh output root")
         return
     try:
         destination.hardlink_to(source)
@@ -76,13 +82,51 @@ def copy_unchanged(source: Path, destination: Path):
         shutil.copy2(source, destination)
 
 
-def prepare(source: Path, output_root: Path, conditions, seed: int, max_delta: float):
+def validate_sequence(source: Path):
+    rows = load_associations(source / "association.txt")
+    previous = -float("inf")
+    shapes = set()
+    for timestamp, rgb_name, depth_name in rows:
+        if timestamp <= previous:
+            raise ValueError("Associated RGB timestamps must be strictly increasing")
+        previous = timestamp
+        rgb = cv2.imread(str(source / rgb_name), cv2.IMREAD_COLOR)
+        depth = cv2.imread(str(source / depth_name), cv2.IMREAD_UNCHANGED)
+        if rgb is None or depth is None:
+            raise ValueError(f"Undecodable RGB/depth pair: {rgb_name}, {depth_name}")
+        if depth.ndim != 2 or rgb.shape[:2] != depth.shape:
+            raise ValueError(f"RGB/depth dimensions differ for {rgb_name}")
+        if depth.dtype not in (np.dtype("uint16"), np.dtype("float32")):
+            raise ValueError(f"Unsupported depth data type: {depth.dtype}")
+        shapes.add(tuple(depth.shape))
+    groundtruth = np.loadtxt(source / "groundtruth.txt")
+    if groundtruth.ndim != 2 or groundtruth.shape[1] != 8 or len(groundtruth) < 3:
+        raise ValueError("TUM groundtruth must have timestamp, xyz and xyzw quaternion columns")
+    if not np.isfinite(groundtruth).all() or np.any(np.diff(groundtruth[:, 0]) <= 0):
+        raise ValueError("Ground-truth values must be finite with increasing timestamps")
+    norms = np.linalg.norm(groundtruth[:, 4:8], axis=1)
+    if np.max(np.abs(norms - 1)) > 0.01:
+        raise ValueError("Invalid ground-truth quaternion normalization")
+    result = {
+        "associated_rgbd_pairs": len(rows),
+        "depth_shapes": [list(shape) for shape in sorted(shapes)],
+        "groundtruth_poses": len(groundtruth),
+        "groundtruth_sha256": hashlib.sha256((source / "groundtruth.txt").read_bytes()).hexdigest(),
+    }
+    result_path = Path("results/dataset_validation.json")
+    result_path.parent.mkdir(parents=True, exist_ok=True)
+    result_path.write_text(json.dumps(result, indent=2) + "\n")
+    return result
+
+
+def prepare(source: Path, output_root: Path, conditions, seed: int, max_delta: float, parameters=None):
     source = source.resolve()
     output_root = output_root.resolve()
     for required in ("rgb.txt", "depth.txt", "groundtruth.txt"):
         if not (source / required).is_file():
             raise FileNotFoundError(f"TUM sequence is missing {required}: {source / required}")
     association_path = write_association(source, max_delta)
+    validate_sequence(source)
     pairs = load_associations(association_path)
     for condition in iter_conditions(conditions):
         destination = output_root / condition
@@ -104,6 +148,7 @@ def prepare(source: Path, output_root: Path, conditions, seed: int, max_delta: f
                     cv2.cvtColor(image, cv2.COLOR_BGR2GRAY),
                     condition,
                     seed + frame_index * 1009 + sum(map(ord, condition)),
+                    parameters,
                 )
                 if not cv2.imwrite(str(rgb_destination), degraded):
                     raise IOError(f"Could not write generated RGB frame {rgb_destination}")
@@ -165,6 +210,7 @@ def main():
         conditions,
         int(config["project"]["seed"]),
         float(dataset["association_max_delta"]),
+        config["augmentation"],
     )
     print(f"Prepared {len(conditions)} condition(s) from {count} associated RGB-D frames.")
     print("Weather variants change RGB only; depth and ground-truth files are copied unchanged.")

@@ -1,0 +1,106 @@
+--- upstream/include/ORBextractor.h
++++ moe/include/ORBextractor.h
+@@ -22,6 +22,8 @@
+ #define ORBEXTRACTOR_H
+ 
+ #include <vector>
++#include <memory>
++#include "WeatherMoE.h"
+ #include <list>
+ #include <opencv/cv.h>
+ 
+@@ -82,6 +84,9 @@
+         return mvInvLevelSigma2;
+     }
+ 
++    void SetWeatherMoE(std::shared_ptr<WeatherMoE> module) { mpWeatherMoE = module; }
++    std::shared_ptr<WeatherMoE> mpWeatherMoE;
++    cv::Mat mReliability;
+     std::vector<cv::Mat> mvImagePyramid;
+ 
+ protected:
+--- upstream/src/ORBextractor.cc
++++ moe/src/ORBextractor.cc
+@@ -61,6 +61,7 @@
+ #include <vector>
+ 
+ #include "ORBextractor.h"
++#include <chrono>
+ 
+ 
+ using namespace cv;
+@@ -821,6 +822,15 @@
+                     {
+                         (*vit).pt.x+=j*wCell;
+                         (*vit).pt.y+=i*hCell;
++                        if (!mReliability.empty()) {
++                            const int x = std::max(0, std::min(mReliability.cols - 1,
++                                cvRound(((*vit).pt.x + minBorderX) * mvScaleFactor[level])));
++                            const int y = std::max(0, std::min(mReliability.rows - 1,
++                                cvRound(((*vit).pt.y + minBorderY) * mvScaleFactor[level])));
++                            const float confidence = mReliability.at<float>(y, x);
++                            if (confidence < mpWeatherMoE->ConfidenceThreshold()) continue;
++                            (*vit).response *= confidence;
++                        }
+                         vToDistributeKeys.push_back(*vit);
+                     }
+                 }
+@@ -1049,7 +1059,11 @@
+     Mat image = _image.getMat();
+     assert(image.type() == CV_8UC1 );
+ 
+-    // Pre-compute the scale pyramid
++    const auto extraction_start = std::chrono::steady_clock::now();
++    WeatherMoE::ResetMetrics();
++    mReliability.release();
++    if (mpWeatherMoE) mReliability = mpWeatherMoE->Infer(image);
++    // Original scale pyramid, orientation, descriptor and octree code follows.
+     ComputePyramid(image);
+ 
+     vector < vector<KeyPoint> > allKeypoints;
+@@ -1102,6 +1116,8 @@
+         // And add the keypoints to the output
+         _keypoints.insert(_keypoints.end(), keypoints.begin(), keypoints.end());
+     }
++    WeatherMoE::RecordExtractionMilliseconds(std::chrono::duration<double, std::milli>(
++        std::chrono::steady_clock::now() - extraction_start).count());
+ }
+ 
+ void ORBextractor::ComputePyramid(cv::Mat image)
+--- upstream/src/Tracking.cc
++++ moe/src/Tracking.cc
+@@ -117,6 +117,16 @@
+     int fMinThFAST = fSettings["ORBextractor.minThFAST"];
+ 
+     mpORBextractorLeft = new ORBextractor(nFeatures,fScaleFactor,nLevels,fIniThFAST,fMinThFAST);
++    if (!fSettings["WeatherMoE.Enable"].empty() && (int)fSettings["WeatherMoE.Enable"]) {
++        if (sensor != System::RGBD) throw std::runtime_error("WeatherMoE benchmark supports RGB-D only");
++        const std::string directory = (std::string)fSettings["WeatherMoE.ModelDirectory"];
++        const int width = (int)fSettings["WeatherMoE.InputWidth"];
++        const int height = (int)fSettings["WeatherMoE.InputHeight"];
++        const float threshold = (float)fSettings["WeatherMoE.ConfidenceThreshold"];
++        const std::string provider = fSettings["WeatherMoE.ExecutionProvider"].empty()
++            ? "CPUExecutionProvider" : (std::string)fSettings["WeatherMoE.ExecutionProvider"];
++        mpORBextractorLeft->SetWeatherMoE(std::make_shared<WeatherMoE>(directory, width, height, threshold, provider));
++    }
+ 
+     if(sensor==System::STEREO)
+         mpORBextractorRight = new ORBextractor(nFeatures,fScaleFactor,nLevels,fIniThFAST,fMinThFAST);
+--- upstream/CMakeLists.txt
++++ moe/CMakeLists.txt
+@@ -111,3 +111,15 @@
+ Examples/Monocular/mono_euroc.cc)
+ target_link_libraries(mono_euroc ${PROJECT_NAME})
+ 
++
++
++# WeatherMoE integration; original tracking, mapping, loop closing and BA stay intact.
++set(ONNXRUNTIME_ROOT "" CACHE PATH "ONNX Runtime SDK root")
++find_library(WEATHER_ORT_LIBRARY onnxruntime HINTS "${ONNXRUNTIME_ROOT}/lib" REQUIRED)
++target_sources(ORB_SLAM2 PRIVATE "${PROJECT_SOURCE_DIR}/../cpp/WeatherMoE.cc")
++target_include_directories(ORB_SLAM2 PRIVATE
++  "${PROJECT_SOURCE_DIR}/../cpp" "${ONNXRUNTIME_ROOT}/include")
++set_source_files_properties("${PROJECT_SOURCE_DIR}/../cpp/WeatherMoE.cc"
++  PROPERTIES COMPILE_FLAGS "-std=c++17")
++target_link_libraries(ORB_SLAM2 "${WEATHER_ORT_LIBRARY}")
++set_property(TARGET ORB_SLAM2 APPEND PROPERTY BUILD_RPATH "${ONNXRUNTIME_ROOT}/lib")

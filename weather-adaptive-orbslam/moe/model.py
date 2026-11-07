@@ -41,7 +41,14 @@ class WeatherMoE(nn.Module):
         """Run all heads only in training, so each expert receives its own supervision."""
         features, router_logits = self.encode_and_route(image)
         expert_logits = torch.stack([expert(features) for expert in self.experts], dim=1)
-        return router_logits, expert_logits
+        probabilities = torch.softmax(router_logits, dim=1)
+        selected_values, selected_ids = torch.topk(probabilities, k=self.top_k, dim=1)
+        sparse_weights = torch.zeros_like(probabilities).scatter(1, selected_ids, selected_values)
+        sparse_weights = sparse_weights / sparse_weights.sum(dim=1, keepdim=True).clamp_min(1e-8)
+        # topk values and normalized selected weights retain gradients. Selection is
+        # piecewise differentiable; training may execute all heads, inference may not.
+        fused = (expert_logits.sigmoid() * sparse_weights[:, :, None, None, None]).sum(dim=1)
+        return router_logits, expert_logits, fused
 
     def forward_sparse(self, image: torch.Tensor) -> SparseOutput:
         """Execute only the selected expert modules for a batch of size one."""

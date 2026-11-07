@@ -48,8 +48,10 @@ def repeatability_target(clean: np.ndarray, degraded: np.ndarray, out_hw: tuple[
 
     if clean_descriptors is not None and degraded_descriptors is not None:
         matcher = cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck=True)
-        matches = matcher.match(clean_descriptors, degraded_descriptors)
-        matches.sort(key=lambda match: match.distance)
+        matches = sorted(
+            matcher.match(clean_descriptors, degraded_descriptors),
+            key=lambda match: match.distance,
+        )
         for match in matches:
             if match.distance > 72:
                 continue
@@ -76,6 +78,7 @@ class WeatherPairDataset(Dataset):
         max_frames: int = 0,
         train_end: float = 0.70,
         validation_end: float = 0.85,
+        augmentation_parameters=None,
     ):
         self.sequence_root = Path(sequence_root)
         self.rows = load_associations(self.sequence_root / "association.txt")
@@ -91,6 +94,7 @@ class WeatherPairDataset(Dataset):
             raise ValueError("conditions must be non-empty known degradation labels")
         self.image_size = image_size
         self.seed = seed
+        self.augmentation_parameters = augmentation_parameters or {}
         self.pairs = [(idx, condition) for idx in frame_indices for condition in self.conditions]
 
     def __len__(self):
@@ -100,18 +104,20 @@ class WeatherPairDataset(Dataset):
         frame_index, condition = self.pairs[item]
         timestamp, rgb_relative, _ = self.rows[frame_index]
         rgb_path = self.sequence_root / rgb_relative
-        clean = cv2.imread(str(rgb_path), cv2.IMREAD_GRAYSCALE)
-        if clean is None:
+        color = cv2.imread(str(rgb_path), cv2.IMREAD_COLOR)
+        if color is None:
             raise FileNotFoundError(f"Unable to decode RGB frame: {rgb_path}")
+        clean = cv2.cvtColor(color, cv2.COLOR_BGR2GRAY)
         width, height = self.image_size[1], self.image_size[0]
-        clean = cv2.resize(clean, (width, height), interpolation=cv2.INTER_AREA)
         condition_seed = self.seed + frame_index * 1009 + sum(map(ord, condition))
-        observed = degrade(clean, condition, condition_seed)
+        observed = degrade(clean, condition, condition_seed, self.augmentation_parameters)
+        clean = cv2.resize(clean, (width, height), interpolation=cv2.INTER_AREA)
+        observed = cv2.resize(observed, (width, height), interpolation=cv2.INTER_AREA)
         target = repeatability_target(clean, observed, (height // 8, width // 8))
 
         image_tensor = torch.from_numpy(observed.astype(np.float32)[None, ...] / 255.0)
         target_tensor = torch.from_numpy(target[None, ...])
-        label = torch.zeros(len(CONDITION_TO_EXPERT), dtype=torch.float32)
+        label = torch.zeros(5, dtype=torch.float32)
         for expert_id in condition_ids(condition):
             label[expert_id] = 1.0
         return {

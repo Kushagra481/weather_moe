@@ -1,0 +1,30 @@
+{
+  "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+  "models": {
+    "encoder_router.onnx": "331baba66223bcb421bb1e001ae0eb7b73cf80fe102dfc603e0089c11915f585",
+    "encoder.onnx": "0917c2e67b184fda50f74af401ffddc2df73ce46ce5af38a33fa895b4e0522db",
+    "router.onnx": "6763ca00589e74ee85ad71d752fa3cf51707e81b1b87fe6004a0963eb7c4fe6c",
+    "expert_0.onnx": "25c97e8f01f316fcda75485634d70849dddfa38a3db31c2bade1ea386a752687",
+    "expert_1.onnx": "1b111c737926bd0e9753519faf1c7a19ce910548b7a2e9fc23fb5e301dde698d",
+    "expert_2.onnx": "83e8be8cfe848481c7824dfa9f8b9f30d23d381cacb275aca88af5b15ce1a9fb",
+    "expert_3.onnx": "ff7c32d631c6059f667f6b5d9d954299b0a72e08e2219e2f8775f6f66cc429b7",
+    "expert_4.onnx": "ae2356719b85dea21605499be64eb47a1b73d21581befa2dbf4e21cc22c99b63"
+  },
+  "onnx_version": "1.23.2",
+  "python_onnxruntime_version": "1.31.1",
+  "verification_provider": [
+    "CPUExecutionProvider"
+  ],
+  "parity_test_input": "fixed-seed random tensor; not an image benchmark",
+  "maximum_absolute_parity_error": 5.364418029785156e-07,
+  "executed_experts_in_parity_check": [
+    3,
+    1
+  ],
+  "deployment_stages": [
+    "encoder.onnx",
+    "router.onnx",
+    "two expert_N.onnx sessions"
+  ],
+  "note": "The merged graph is also exported. Split stages are used in C++ to measure encoder/router separately."
+}

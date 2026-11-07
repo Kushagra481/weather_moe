@@ -1,0 +1,15 @@
+{
+  "purpose": "Ground-truth self-consistency sanity check, NOT a SLAM result",
+  "metrics": {
+    "trajectory_status": "evaluated",
+    "associated_poses": 3000,
+    "trajectory_coverage_percent": 100.0,
+    "ate_rmse_m": 1.292110734492368e-16,
+    "ate_mean_m": 8.667894197620547e-17,
+    "ate_median_m": 5.551115123125783e-17,
+    "ate_max_m": 3.1401849173675503e-16,
+    "rpe_translation_rmse_m_1s": 4.060433413580127e-16,
+    "rpe_rotation_rmse_deg_1s": 4.790093464694847e-07,
+    "rpe_1s_pairs": 2910
+  }
+}

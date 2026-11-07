@@ -53,3 +53,14 @@ Thumbs.db
 # Replit
 .cache/
 .local/
+
+# Native research dependencies and generated assets
+.pythonlibs/
+__pycache__/
+/generated-artifacts/
+/weather-adaptive-orbslam/data/
+/weather-adaptive-orbslam/ORB_SLAM2/Vocabulary/ORBvoc.txt
+/weather-adaptive-orbslam/ORB_SLAM2/Vocabulary/ORBvoc.txt.tar.gz
+/weather-adaptive-orbslam/ORB_SLAM2/**/build/
+/weather-adaptive-orbslam/ORB_SLAM2/**/lib/
+/weather-adaptive-orbslam/ORB_SLAM2_moe/

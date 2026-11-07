@@ -28,7 +28,7 @@ def seed_everything(seed: int):
 
 def run_epoch(model, loader, optimizer, device, training: bool):
     model.train(training)
-    totals = {"loss": 0.0, "router_loss": 0.0, "expert_loss": 0.0}
+    totals = {"loss": 0.0, "router_loss": 0.0, "expert_loss": 0.0, "fused_loss": 0.0}
     top2_hits = 0
     label_count = 0
     batch_count = 0
@@ -38,11 +38,11 @@ def run_epoch(model, loader, optimizer, device, training: bool):
             images = batch["image"].to(device)
             targets = batch["target"].to(device)
             labels = batch["labels"].to(device)
-            router_logits, expert_logits = model.forward_train(images)
+            router_logits, expert_logits, fused = model.forward_train(images)
             gate_loss = router_bce_loss(router_logits, labels)
             expert_loss = torch.zeros((), device=device)
             active_count = 0
-            for expert_id in range(len(CONDITION_TO_EXPERT)):
+            for expert_id in range(len(model.experts)):
                 active = labels[:, expert_id] > 0.5
                 if active.any():
                     loss = reliability_loss(
@@ -51,7 +51,8 @@ def run_epoch(model, loader, optimizer, device, training: bool):
                     expert_loss = expert_loss + loss
                     active_count += 1
             expert_loss = expert_loss / max(active_count, 1)
-            total_loss = gate_loss + expert_loss
+            fused_loss = torch.nn.functional.binary_cross_entropy(fused.clamp(1e-6, 1 - 1e-6), targets)
+            total_loss = gate_loss + expert_loss + 0.5 * fused_loss
 
             if training:
                 optimizer.zero_grad(set_to_none=True)
@@ -69,6 +70,7 @@ def run_epoch(model, loader, optimizer, device, training: bool):
             totals["loss"] += total_loss.item()
             totals["router_loss"] += gate_loss.item()
             totals["expert_loss"] += expert_loss.item()
+            totals["fused_loss"] += fused_loss.item()
             batch_count += 1
     denominator = max(batch_count, 1)
     return {
@@ -107,11 +109,13 @@ def main():
         sequence_root, "train", train_conditions, size, seed, max_frames,
         float(dataset_config["split"]["train_end"]),
         float(dataset_config["split"]["validation_end"]),
+        config["augmentation"],
     )
     validation_data = WeatherPairDataset(
         sequence_root, "validation", train_conditions, size, seed, max_frames,
         float(dataset_config["split"]["train_end"]),
         float(dataset_config["split"]["validation_end"]),
+        config["augmentation"],
     )
     if not len(train_data) or not len(validation_data):
         raise RuntimeError("Chronological train/validation split is empty; sequence needs more frames")
@@ -175,6 +179,10 @@ def main():
         writer.writeheader()
         writer.writerows(history)
     config_path = args.output.with_name("training_config.yaml")
+    config["training"]["epochs"] = epochs
+    config["training"]["max_frames"] = max_frames
+    config["training"]["device"] = str(device)
+    config["dataset"]["root"] = str(sequence_root)
     config_path.write_text(yaml.safe_dump(config, sort_keys=False), encoding="utf-8")
     print(f"checkpoint={args.output.resolve()}")
     print(f"checkpoint_sha256={sha256(args.output)}")

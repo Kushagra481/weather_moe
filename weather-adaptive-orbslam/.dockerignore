@@ -1,0 +1,10 @@
+.git
+data
+ORB_SLAM2_moe
+ORB_SLAM2/**/build
+ORB_SLAM2/**/lib
+ORB_SLAM2/Vocabulary/ORBvoc.txt
+results/raw_runs
+__pycache__
+**/__pycache__
+.cache

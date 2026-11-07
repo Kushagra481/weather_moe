@@ -18,17 +18,18 @@ def _rng(seed: int) -> np.random.Generator:
     return np.random.default_rng(seed)
 
 
-def degrade(gray: np.ndarray, condition: str, seed: int) -> np.ndarray:
+def degrade(gray: np.ndarray, condition: str, seed: int, parameters=None) -> np.ndarray:
     """Deterministic image-only weather perturbations; depth/poses are not changed."""
     if gray.ndim != 2:
         raise ValueError("Weather augmentation expects a single-channel grayscale image")
     out = gray.astype(np.float32) / 255.0
     rng = _rng(seed)
+    parameters = parameters or {}
 
     if condition in ("rain", "rain_low_light"):
         h, w = gray.shape
         streaks = np.zeros((h, w), np.float32)
-        count = max(1, int(w * h / 600))
+        count = max(1, int(parameters.get("rain_streaks", 650) * w * h / (640 * 480)))
         xs = rng.integers(0, w, size=count)
         ys = rng.integers(0, h, size=count)
         lengths = rng.integers(5, 18, size=count)
@@ -40,7 +41,7 @@ def degrade(gray: np.ndarray, condition: str, seed: int) -> np.ndarray:
     if condition == "snow":
         h, w = gray.shape
         flakes = np.zeros((h, w), np.float32)
-        count = max(1, int(w * h / 900))
+        count = max(1, int(parameters.get("snow_flakes", 500) * w * h / (640 * 480)))
         xs = rng.integers(0, w, size=count)
         ys = rng.integers(0, h, size=count)
         radii = rng.integers(1, 4, size=count)
@@ -55,17 +56,24 @@ def degrade(gray: np.ndarray, condition: str, seed: int) -> np.ndarray:
         veil = cv2.resize(noise, (w, h), interpolation=cv2.INTER_CUBIC)
         veil = (veil - veil.min()) / max(float(veil.max() - veil.min()), 1e-6)
         veil = 0.7 + 0.3 * veil
-        out = np.clip(out * (1.0 - 0.42) + (210.0 / 255.0) * 0.42 * veil, 0.0, 1.0)
+        alpha = float(parameters.get("fog_alpha", 0.42))
+        airlight = float(parameters.get("fog_airlight", 210)) / 255.0
+        out = np.clip(out * (1.0 - alpha) + airlight * alpha * veil, 0.0, 1.0)
 
     if condition in ("low_light", "rain_low_light"):
-        gamma = 2.0
+        gamma = float(parameters.get("low_light_gamma", 2.0))
         out = np.power(np.clip(out, 0.0, 1.0), gamma)
-        noise = rng.normal(0.0, 12.0 / 255.0, out.shape).astype(np.float32)
+        noise = rng.normal(
+            0.0, float(parameters.get("gaussian_noise_std", 12.0)) / 255.0, out.shape
+        ).astype(np.float32)
         out = np.clip(out + noise, 0.0, 1.0)
 
     if condition == "motion_blur":
-        kernel = np.zeros((9, 9), np.float32)
-        cv2.line(kernel, (0, 0), (8, 8), 1.0, 1)
+        size = int(parameters.get("motion_blur_kernel", 9))
+        if size < 1 or size % 2 == 0:
+            raise ValueError("motion_blur_kernel must be a positive odd integer")
+        kernel = np.zeros((size, size), np.float32)
+        cv2.line(kernel, (0, 0), (size - 1, size - 1), 1.0, 1)
         kernel /= kernel.sum()
         out = cv2.filter2D(out, -1, kernel)
 

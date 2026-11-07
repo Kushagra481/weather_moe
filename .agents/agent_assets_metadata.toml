@@ -1,0 +1,16 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "T2oQQ_yoG4Vl1-nx9Toiy"
+uri = "file://test_results.md"
+type = "text"
+title = "SLAM benchmark results and verification status"
+description = "Observed training and C++ inference measurements, the TUM/evo comparison protocol, and the exact native SLAM build blocker. Unavailable ATE, RPE, and SLAM throughput are explicitly marked."
+logical_id = "38ce5e98-7a4b-4251-9226-aa18c83cf5fb"
+content_hash = "sha256:604361eef3ab6e5884484e4e1f661d9b848f3c9b63a6ead46b923834f51b2184"
+size = 16824
+mtime_ms = 1794094844002
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:1aeeb453-5e60-417f-9e16-944770966277/38ce5e98-7a4b-4251-9226-aa18c83cf5fb/e45b0b3e-8173-4fe7-8722-dea1951c1659"
+storage_version_token = "1794094874146551"
+content_type = "text/markdown"

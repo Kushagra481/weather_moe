@@ -1,3 +1,10 @@
+/generated-artifacts/
+/weather-adaptive-orbslam/data/
+/weather-adaptive-orbslam/ORB_SLAM2/Vocabulary/ORBvoc.txt
+/weather-adaptive-orbslam/ORB_SLAM2/Vocabulary/ORBvoc.txt.tar.gz
+/weather-adaptive-orbslam/ORB_SLAM2/**/build/
+/weather-adaptive-orbslam/ORB_SLAM2/**/lib/
+/weather-adaptive-orbslam/ORB_SLAM2_moe/
 # The format of this file is identical to `.dockerignore`.
 # It is used to reduce the size of deployed images to make the process of publishing faster.
 

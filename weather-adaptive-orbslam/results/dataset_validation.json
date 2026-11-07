@@ -1,0 +1,11 @@
+{
+  "associated_rgbd_pairs": 792,
+  "depth_shapes": [
+    [
+      480,
+      640
+    ]
+  ],
+  "groundtruth_poses": 3000,
+  "groundtruth_sha256": "aac0319a6ef4e1cdf61e779d2152b95aa7e9f7b1749d6d18717b43ddabffede2"
+}

@@ -159,10 +159,8 @@ preparation use the same BGR-to-grayscale conversion.
 ### 6. Execute baseline and MoE experiments
 
 ```bash
-python3 -m scripts.run_benchmark --mode baseline --split test
-python3 -m scripts.run_benchmark --mode moe --split test
-# Or identical modes/conditions in a single invocation:
-python3 -m scripts.run_benchmark --mode both --split test
+# Paired experiments should be launched together, not in separate mode invocations:
+python3 -m scripts.run_benchmark --mode both --split test --repetitions 6 --seed 2026
 ```
 
 The default matrix covers clean, rain, fog, low-light, blur and compound
@@ -172,7 +170,7 @@ Snow is prepared and can be run with `--conditions snow`.
 For a full-sequence baseline sanity check:
 
 ```bash
-python3 -m scripts.run_benchmark --mode baseline --split full --conditions clean
+python3 -m scripts.run_benchmark --mode both --split full --conditions clean --repetitions 6 --seed 2026
 ```
 
 Full-sequence MoE runs include training frames: label these **in-sample
@@ -183,6 +181,27 @@ Every invocation retains its command, binary/model hashes, configuration,
 environment, stdout/stderr, actual per-frame CSV and any genuine exported
 trajectory. A missing executable or tracking failure produces a failure record,
 not substitute output.
+
+The default is **six** repetitions (minimum five). Each condition gets three
+baseline-first and three MoE-first adjacent pairs, shuffled with a recorded
+schedule seed; odd repetition counts differ by at most one. Conditions are
+reshuffled per repetition. The paired native seed is `seed + repetition - 1`.
+Only execution order is randomized: frames remain strictly chronological and
+identical within each pair. Six repeats measure native scheduling/seed
+variation, not six independent datasets or independently trained models.
+
+`results/repetition_hash_lock.json` pins the current checkpoint, ONNX files and
+both native executable hashes. The initial lock is checked against retained
+successful measurements; subsequent runs verify it before and after each
+process. Do not delete/replace this lock to mix a new checkpoint into this
+experiment. A new model/build is a separate experiment with a separate output
+root and lock (`--config`, `--hash-lock`). No native sources are rebuilt by this
+runner. It saves every planned attempt before execution, so interruptions are
+visible as `not_started`/`running` rather than quietly disappearing.
+
+Single-mode invocations are supported for diagnostics but do **not** form paired
+comparisons with a separately launched experiment. Preserve the complete
+`results/` directory, including raw logs and trajectories, not just the best run.
 
 MoE runtime camera settings:
 
@@ -211,8 +230,32 @@ Outputs:
 - `../test_results.md` and `results/report.md`.
 - `results/summary.csv`, `results/frame_logs/`, `results/trajectories/`.
 - `results/run_metadata/`, `results/raw_runs/`.
-- `results/plots/`, generated only for data that actually exists.
+- `results/all_runs.json`: all attempts, including failed/blocked/incomplete ones.
+- `results/repeated_summary.csv`: run medians, sample std, IQR, MAD and range,
+  separated by experiment, condition, split, mode, source variant, checkpoint,
+  executable and shared protocol identity.
+- `results/paired_summary.csv` / `.json`: run-paired MoE-minus-baseline
+  differences, availability/exclusion counts, member run IDs and 95% percentile
+  bootstrap intervals for median differences (20,000 pair resamples, seed 2026).
+- `results/single_run_summary.csv` / `single_run_report.md`: unchanged original
+  measurements and report; these are not extra paired repeats.
+- `results/schedule_*.json`, `results/repetition_hash_lock.json`: planned seeds,
+  execution order and pinned artifact identities.
+- `../generated-artifacts/repeated_plots/`: median comparison plots. Pass
+  `--all-plots` to also draw each repetition's trajectory/frame series.
+  Existing single-run plots remain in `results/plots/`.
 - `notebooks/weather_moe_orbslam2.ipynb` calls these exact project commands.
+
+Failed runs are retained but are not valid metric observations. A valid ATE
+does not imply valid one-second RPE or latency. Unavailable values remain empty
+in CSV and null/absent in JSON, never zero. Pairing requires the same experiment,
+condition, split, checkpoint, protocol, frozen artifacts, pair ID, repetition
+and native seed; source/binary variants are reported separately. Legacy
+single-run evidence is separate from paired repetition cohorts. Fewer than two
+available pairs yield no uncertainty interval. Bootstrap intervals with six
+pairs are descriptive and unadjusted for multiple metrics/conditions; they are
+not a significance test or evidence of real-weather robustness. Container
+latencies remain shared-machine measurements, not isolated-hardware claims.
 
 ATE is evaluated with evo after timestamp association and SE(3) alignment
 without scale correction. RPE uses a stated fixed 1-second delta. Absent or
@@ -243,10 +286,13 @@ path within the mounted `results` directory.
 
 ## Retention and limitations
 
-Large datasets, source dependency builds, binaries and per-frame generated
-outputs are excluded from Git but retained on disk. `test_results.md`, source
-manifests and small provenance files are tracked. Copy/archive the results
+Large datasets, source dependency builds, binaries and generated figures are
+excluded from Git but retained on disk. `test_results.md`, source manifests,
+small numerical frame/trajectory logs, native stdout/stderr and per-run
+provenance are retained, including every repeat rather than only a winning run.
+Copy/archive the results
 before deleting the project. A short single-sequence experiment cannot
 establish broad real-weather generalization or an industry-wide performance
-claim. Multiple sequences, repetitions and independent training sequences are
-needed for that later research step.
+claim. Repetitions assess repeatability on this sequence; multiple sequences,
+independent training sequences and isolated-hardware timing remain later
+research steps.

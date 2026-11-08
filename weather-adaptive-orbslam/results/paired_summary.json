@@ -1,0 +1,3089 @@
+[
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "clean",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "f6d4bb8a1c0efec4a39f1630df1aec5bfa7bf7a165344f97060b1e221eae615f",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "ate_rmse_m",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_clean_test",
+      "20261108T060525035370Z_r02_baseline_clean_test",
+      "20261108T060525035370Z_r03_baseline_clean_test",
+      "20261108T060525035370Z_r04_baseline_clean_test",
+      "20261108T060525035370Z_r05_baseline_clean_test",
+      "20261108T060525035370Z_r06_baseline_clean_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_clean_test",
+      "20261108T060525035370Z_r02_moe_clean_test",
+      "20261108T060525035370Z_r03_moe_clean_test",
+      "20261108T060525035370Z_r04_moe_clean_test",
+      "20261108T060525035370Z_r05_moe_clean_test",
+      "20261108T060525035370Z_r06_moe_clean_test"
+    ],
+    "moe_minus_baseline": [
+      -0.00010177003023706648,
+      1.3481367678912573e-05,
+      3.5776831208341256e-05,
+      -2.0311378676918235e-05,
+      -0.00024843696552733115,
+      -0.00037985628547394443
+    ],
+    "delta_median": -6.104070445699236e-05,
+    "delta_min": -0.00037985628547394443,
+    "delta_max": 3.5776831208341256e-05,
+    "delta_std": 0.00016511557258544685,
+    "delta_iqr": 0.00021680341279471985,
+    "delta_mad": 8.566980390061927e-05,
+    "ci95_low": -0.0003141466255006378,
+    "ci95_high": 2.4629099443626915e-05,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "clean",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "f6d4bb8a1c0efec4a39f1630df1aec5bfa7bf7a165344f97060b1e221eae615f",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "rpe_translation_rmse_m_1s",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_clean_test",
+      "20261108T060525035370Z_r02_baseline_clean_test",
+      "20261108T060525035370Z_r03_baseline_clean_test",
+      "20261108T060525035370Z_r04_baseline_clean_test",
+      "20261108T060525035370Z_r05_baseline_clean_test",
+      "20261108T060525035370Z_r06_baseline_clean_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_clean_test",
+      "20261108T060525035370Z_r02_moe_clean_test",
+      "20261108T060525035370Z_r03_moe_clean_test",
+      "20261108T060525035370Z_r04_moe_clean_test",
+      "20261108T060525035370Z_r05_moe_clean_test",
+      "20261108T060525035370Z_r06_moe_clean_test"
+    ],
+    "moe_minus_baseline": [
+      -2.6304643553092324e-05,
+      0.00042259628750322686,
+      0.0002795482412491397,
+      0.00022012163364486075,
+      -0.0006101485789792496,
+      -0.0007159105381149763
+    ],
+    "delta_median": 9.690849504588421e-05,
+    "delta_min": -0.0007159105381149763,
+    "delta_max": 0.00042259628750322686,
+    "delta_std": 0.0004816344752913059,
+    "delta_iqr": 0.0007288791844707802,
+    "delta_mad": 0.0002541637693302991,
+    "ci95_low": -0.000663029558547113,
+    "ci95_high": 0.0003510722643761833,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "clean",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "f6d4bb8a1c0efec4a39f1630df1aec5bfa7bf7a165344f97060b1e221eae615f",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "rpe_rotation_rmse_deg_1s",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_clean_test",
+      "20261108T060525035370Z_r02_baseline_clean_test",
+      "20261108T060525035370Z_r03_baseline_clean_test",
+      "20261108T060525035370Z_r04_baseline_clean_test",
+      "20261108T060525035370Z_r05_baseline_clean_test",
+      "20261108T060525035370Z_r06_baseline_clean_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_clean_test",
+      "20261108T060525035370Z_r02_moe_clean_test",
+      "20261108T060525035370Z_r03_moe_clean_test",
+      "20261108T060525035370Z_r04_moe_clean_test",
+      "20261108T060525035370Z_r05_moe_clean_test",
+      "20261108T060525035370Z_r06_moe_clean_test"
+    ],
+    "moe_minus_baseline": [
+      0.009313381239152596,
+      0.014655870996231224,
+      -0.011972818113654027,
+      0.02244655721109179,
+      -0.0007707827749832141,
+      -0.022975229457594004
+    ],
+    "delta_median": 0.004271299232084691,
+    "delta_min": -0.022975229457594004,
+    "delta_max": 0.02244655721109179,
+    "delta_std": 0.017076968759399652,
+    "delta_iqr": 0.02249255783594789,
+    "delta_mad": 0.013314344554942625,
+    "ci95_low": -0.017474023785624015,
+    "ci95_high": 0.018551214103661506,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "clean",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "f6d4bb8a1c0efec4a39f1630df1aec5bfa7bf7a165344f97060b1e221eae615f",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "tracking_mean_ms",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_clean_test",
+      "20261108T060525035370Z_r02_baseline_clean_test",
+      "20261108T060525035370Z_r03_baseline_clean_test",
+      "20261108T060525035370Z_r04_baseline_clean_test",
+      "20261108T060525035370Z_r05_baseline_clean_test",
+      "20261108T060525035370Z_r06_baseline_clean_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_clean_test",
+      "20261108T060525035370Z_r02_moe_clean_test",
+      "20261108T060525035370Z_r03_moe_clean_test",
+      "20261108T060525035370Z_r04_moe_clean_test",
+      "20261108T060525035370Z_r05_moe_clean_test",
+      "20261108T060525035370Z_r06_moe_clean_test"
+    ],
+    "moe_minus_baseline": [
+      2.86783163865546,
+      2.249353285714287,
+      2.236055579831934,
+      2.477222756302524,
+      2.7799703781512637,
+      2.0274572521008345
+    ],
+    "delta_median": 2.3632880210084055,
+    "delta_min": 2.0274572521008345,
+    "delta_max": 2.86783163865546,
+    "delta_std": 0.3310998569257339,
+    "delta_iqr": 0.46490346638655655,
+    "delta_mad": 0.2315316050420213,
+    "ci95_low": 2.131756415966384,
+    "ci95_high": 2.823901008403362,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "clean",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "f6d4bb8a1c0efec4a39f1630df1aec5bfa7bf7a165344f97060b1e221eae615f",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "tracking_median_ms",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_clean_test",
+      "20261108T060525035370Z_r02_baseline_clean_test",
+      "20261108T060525035370Z_r03_baseline_clean_test",
+      "20261108T060525035370Z_r04_baseline_clean_test",
+      "20261108T060525035370Z_r05_baseline_clean_test",
+      "20261108T060525035370Z_r06_baseline_clean_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_clean_test",
+      "20261108T060525035370Z_r02_moe_clean_test",
+      "20261108T060525035370Z_r03_moe_clean_test",
+      "20261108T060525035370Z_r04_moe_clean_test",
+      "20261108T060525035370Z_r05_moe_clean_test",
+      "20261108T060525035370Z_r06_moe_clean_test"
+    ],
+    "moe_minus_baseline": [
+      2.8102950000000018,
+      2.355036000000002,
+      2.3023659999999992,
+      2.5169040000000003,
+      2.839599999999999,
+      1.8763640000000006
+    ],
+    "delta_median": 2.435970000000001,
+    "delta_min": 1.8763640000000006,
+    "delta_max": 2.839599999999999,
+    "delta_std": 0.3594298147858168,
+    "delta_iqr": 0.4214137500000015,
+    "delta_mad": 0.25396450000000126,
+    "ci95_low": 2.089365,
+    "ci95_high": 2.8249475000000004,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "clean",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "f6d4bb8a1c0efec4a39f1630df1aec5bfa7bf7a165344f97060b1e221eae615f",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "tracking_p95_ms",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_clean_test",
+      "20261108T060525035370Z_r02_baseline_clean_test",
+      "20261108T060525035370Z_r03_baseline_clean_test",
+      "20261108T060525035370Z_r04_baseline_clean_test",
+      "20261108T060525035370Z_r05_baseline_clean_test",
+      "20261108T060525035370Z_r06_baseline_clean_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_clean_test",
+      "20261108T060525035370Z_r02_moe_clean_test",
+      "20261108T060525035370Z_r03_moe_clean_test",
+      "20261108T060525035370Z_r04_moe_clean_test",
+      "20261108T060525035370Z_r05_moe_clean_test",
+      "20261108T060525035370Z_r06_moe_clean_test"
+    ],
+    "moe_minus_baseline": [
+      2.957946999999997,
+      3.4264627999999995,
+      0.7778835999999991,
+      2.365854600000006,
+      2.5739792,
+      -0.4174046000000047
+    ],
+    "delta_median": 2.469916900000003,
+    "delta_min": -0.4174046000000047,
+    "delta_max": 3.4264627999999995,
+    "delta_std": 1.4653741597552248,
+    "delta_iqr": 1.6870786999999972,
+    "delta_mad": 0.7222879999999954,
+    "ci95_low": 0.18023949999999722,
+    "ci95_high": 3.1922048999999983,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "clean",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "f6d4bb8a1c0efec4a39f1630df1aec5bfa7bf7a165344f97060b1e221eae615f",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "tracking_p99_ms",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_clean_test",
+      "20261108T060525035370Z_r02_baseline_clean_test",
+      "20261108T060525035370Z_r03_baseline_clean_test",
+      "20261108T060525035370Z_r04_baseline_clean_test",
+      "20261108T060525035370Z_r05_baseline_clean_test",
+      "20261108T060525035370Z_r06_baseline_clean_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_clean_test",
+      "20261108T060525035370Z_r02_moe_clean_test",
+      "20261108T060525035370Z_r03_moe_clean_test",
+      "20261108T060525035370Z_r04_moe_clean_test",
+      "20261108T060525035370Z_r05_moe_clean_test",
+      "20261108T060525035370Z_r06_moe_clean_test"
+    ],
+    "moe_minus_baseline": [
+      5.174531339999973,
+      4.142098319999992,
+      -0.5282130599999952,
+      -1.8407669799999695,
+      0.6913755200000082,
+      -0.9198763199999682
+    ],
+    "delta_median": 0.0815812300000065,
+    "delta_min": -1.8407669799999695,
+    "delta_max": 5.174531339999973,
+    "delta_std": 2.877494196998565,
+    "delta_iqr": 4.101378124999971,
+    "delta_mad": 1.4619028799999754,
+    "ci95_low": -1.3803216499999689,
+    "ci95_high": 4.658314829999982,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "fog",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "e55e64ae16120e920c0e0dff5289df635e8a207e6df4cd6631edf53b2282dac9",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "ate_rmse_m",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_fog_test",
+      "20261108T060525035370Z_r02_baseline_fog_test",
+      "20261108T060525035370Z_r03_baseline_fog_test",
+      "20261108T060525035370Z_r04_baseline_fog_test",
+      "20261108T060525035370Z_r05_baseline_fog_test",
+      "20261108T060525035370Z_r06_baseline_fog_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_fog_test",
+      "20261108T060525035370Z_r02_moe_fog_test",
+      "20261108T060525035370Z_r03_moe_fog_test",
+      "20261108T060525035370Z_r04_moe_fog_test",
+      "20261108T060525035370Z_r05_moe_fog_test",
+      "20261108T060525035370Z_r06_moe_fog_test"
+    ],
+    "moe_minus_baseline": [
+      0.0004370421834382181,
+      -4.754533078922107e-05,
+      6.711382016822125e-05,
+      0.00043867592944176696,
+      3.612680992159424e-06,
+      0.0001968370949491042
+    ],
+    "delta_median": 0.00013197545755866272,
+    "delta_min": -4.754533078922107e-05,
+    "delta_max": 0.00043867592944176696,
+    "delta_std": 0.00021394335208501302,
+    "delta_iqr": 0.0003575029455297647,
+    "delta_mad": 0.00015394178245719354,
+    "ci95_low": -2.196632489853082e-05,
+    "ci95_high": 0.0004378590564399925,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "fog",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "e55e64ae16120e920c0e0dff5289df635e8a207e6df4cd6631edf53b2282dac9",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "rpe_translation_rmse_m_1s",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_fog_test",
+      "20261108T060525035370Z_r02_baseline_fog_test",
+      "20261108T060525035370Z_r03_baseline_fog_test",
+      "20261108T060525035370Z_r04_baseline_fog_test",
+      "20261108T060525035370Z_r05_baseline_fog_test",
+      "20261108T060525035370Z_r06_baseline_fog_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_fog_test",
+      "20261108T060525035370Z_r02_moe_fog_test",
+      "20261108T060525035370Z_r03_moe_fog_test",
+      "20261108T060525035370Z_r04_moe_fog_test",
+      "20261108T060525035370Z_r05_moe_fog_test",
+      "20261108T060525035370Z_r06_moe_fog_test"
+    ],
+    "moe_minus_baseline": [
+      0.0007362894696670771,
+      0.0003276172967985255,
+      0.0002873759092770871,
+      0.0002539551500362492,
+      0.000682531885895633,
+      0.00022273133596165985
+    ],
+    "delta_median": 0.0003074966030378063,
+    "delta_min": 0.00022273133596165985,
+    "delta_max": 0.0007362894696670771,
+    "delta_std": 0.00022871664245817833,
+    "delta_iqr": 0.00033149289877489746,
+    "delta_mad": 6.915336003885178e-05,
+    "ci95_low": 0.00023834324299895453,
+    "ci95_high": 0.0007094106777813551,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "fog",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "e55e64ae16120e920c0e0dff5289df635e8a207e6df4cd6631edf53b2282dac9",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "rpe_rotation_rmse_deg_1s",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_fog_test",
+      "20261108T060525035370Z_r02_baseline_fog_test",
+      "20261108T060525035370Z_r03_baseline_fog_test",
+      "20261108T060525035370Z_r04_baseline_fog_test",
+      "20261108T060525035370Z_r05_baseline_fog_test",
+      "20261108T060525035370Z_r06_baseline_fog_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_fog_test",
+      "20261108T060525035370Z_r02_moe_fog_test",
+      "20261108T060525035370Z_r03_moe_fog_test",
+      "20261108T060525035370Z_r04_moe_fog_test",
+      "20261108T060525035370Z_r05_moe_fog_test",
+      "20261108T060525035370Z_r06_moe_fog_test"
+    ],
+    "moe_minus_baseline": [
+      0.06404569066656762,
+      0.012266940831283435,
+      0.030317169326417814,
+      0.04803780109313904,
+      0.06520007958207785,
+      0.02614759667251587
+    ],
+    "delta_median": 0.03917748520977843,
+    "delta_min": 0.012266940831283435,
+    "delta_max": 0.06520007958207785,
+    "delta_std": 0.021571201915500736,
+    "delta_iqr": 0.03285372843721912,
+    "delta_mad": 0.018949046997025876,
+    "ci95_low": 0.019207268751899653,
+    "ci95_high": 0.06462288512432274,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "fog",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "e55e64ae16120e920c0e0dff5289df635e8a207e6df4cd6631edf53b2282dac9",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "tracking_mean_ms",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_fog_test",
+      "20261108T060525035370Z_r02_baseline_fog_test",
+      "20261108T060525035370Z_r03_baseline_fog_test",
+      "20261108T060525035370Z_r04_baseline_fog_test",
+      "20261108T060525035370Z_r05_baseline_fog_test",
+      "20261108T060525035370Z_r06_baseline_fog_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_fog_test",
+      "20261108T060525035370Z_r02_moe_fog_test",
+      "20261108T060525035370Z_r03_moe_fog_test",
+      "20261108T060525035370Z_r04_moe_fog_test",
+      "20261108T060525035370Z_r05_moe_fog_test",
+      "20261108T060525035370Z_r06_moe_fog_test"
+    ],
+    "moe_minus_baseline": [
+      2.211287857142855,
+      2.7102542268907577,
+      2.6755437310924375,
+      2.2905526638655473,
+      2.4869582100840315,
+      1.5453980420168119
+    ],
+    "delta_median": 2.3887554369747894,
+    "delta_min": 1.5453980420168119,
+    "delta_max": 2.7102542268907577,
+    "delta_std": 0.4287839593913158,
+    "delta_iqr": 0.39729329201680796,
+    "delta_mad": 0.23212793697479128,
+    "ci95_low": 1.8783429495798334,
+    "ci95_high": 2.6928989789915976,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "fog",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "e55e64ae16120e920c0e0dff5289df635e8a207e6df4cd6631edf53b2282dac9",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "tracking_median_ms",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_fog_test",
+      "20261108T060525035370Z_r02_baseline_fog_test",
+      "20261108T060525035370Z_r03_baseline_fog_test",
+      "20261108T060525035370Z_r04_baseline_fog_test",
+      "20261108T060525035370Z_r05_baseline_fog_test",
+      "20261108T060525035370Z_r06_baseline_fog_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_fog_test",
+      "20261108T060525035370Z_r02_moe_fog_test",
+      "20261108T060525035370Z_r03_moe_fog_test",
+      "20261108T060525035370Z_r04_moe_fog_test",
+      "20261108T060525035370Z_r05_moe_fog_test",
+      "20261108T060525035370Z_r06_moe_fog_test"
+    ],
+    "moe_minus_baseline": [
+      2.2372130000000006,
+      2.180679999999999,
+      2.5605850000000014,
+      2.9576030000000006,
+      2.8090860000000006,
+      1.6713489999999993
+    ],
+    "delta_median": 2.398899000000001,
+    "delta_min": 1.6713489999999993,
+    "delta_max": 2.9576030000000006,
+    "delta_std": 0.471072752291477,
+    "delta_iqr": 0.5521475000000016,
+    "delta_mad": 0.3142030000000009,
+    "ci95_low": 1.926014499999999,
+    "ci95_high": 2.8833445000000006,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "fog",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "e55e64ae16120e920c0e0dff5289df635e8a207e6df4cd6631edf53b2282dac9",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "tracking_p95_ms",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_fog_test",
+      "20261108T060525035370Z_r02_baseline_fog_test",
+      "20261108T060525035370Z_r03_baseline_fog_test",
+      "20261108T060525035370Z_r04_baseline_fog_test",
+      "20261108T060525035370Z_r05_baseline_fog_test",
+      "20261108T060525035370Z_r06_baseline_fog_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_fog_test",
+      "20261108T060525035370Z_r02_moe_fog_test",
+      "20261108T060525035370Z_r03_moe_fog_test",
+      "20261108T060525035370Z_r04_moe_fog_test",
+      "20261108T060525035370Z_r05_moe_fog_test",
+      "20261108T060525035370Z_r06_moe_fog_test"
+    ],
+    "moe_minus_baseline": [
+      3.3399729999999987,
+      4.94206449999999,
+      4.117355099999999,
+      1.2035962000000069,
+      1.646283300000004,
+      1.7422149999999945
+    ],
+    "delta_median": 2.5410939999999966,
+    "delta_min": 1.2035962000000069,
+    "delta_max": 4.94206449999999,
+    "delta_std": 1.523666684473945,
+    "delta_iqr": 2.2527433499999976,
+    "delta_mad": 1.1161542499999912,
+    "ci95_low": 1.4249397500000054,
+    "ci95_high": 4.529709799999995,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "fog",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "e55e64ae16120e920c0e0dff5289df635e8a207e6df4cd6631edf53b2282dac9",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "tracking_p99_ms",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_fog_test",
+      "20261108T060525035370Z_r02_baseline_fog_test",
+      "20261108T060525035370Z_r03_baseline_fog_test",
+      "20261108T060525035370Z_r04_baseline_fog_test",
+      "20261108T060525035370Z_r05_baseline_fog_test",
+      "20261108T060525035370Z_r06_baseline_fog_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_fog_test",
+      "20261108T060525035370Z_r02_moe_fog_test",
+      "20261108T060525035370Z_r03_moe_fog_test",
+      "20261108T060525035370Z_r04_moe_fog_test",
+      "20261108T060525035370Z_r05_moe_fog_test",
+      "20261108T060525035370Z_r06_moe_fog_test"
+    ],
+    "moe_minus_baseline": [
+      4.732599659999991,
+      12.416783299999967,
+      4.847090800000007,
+      -24.191138759999976,
+      2.3377704400000034,
+      -2.8913977599999825
+    ],
+    "delta_median": 3.5351850499999973,
+    "delta_min": -24.191138759999976,
+    "delta_max": 12.416783299999967,
+    "delta_std": 12.632070223421948,
+    "delta_iqr": 6.402573724999989,
+    "delta_mad": 3.869244279999995,
+    "ci95_low": -13.54126825999998,
+    "ci95_high": 8.631937049999987,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "low_light",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "27ad234d2111d3c4ae43906c59f655470a5dd7a8f22a8b18d3db8fba72290790",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "ate_rmse_m",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_low_light_test",
+      "20261108T060525035370Z_r02_baseline_low_light_test",
+      "20261108T060525035370Z_r03_baseline_low_light_test",
+      "20261108T060525035370Z_r04_baseline_low_light_test",
+      "20261108T060525035370Z_r05_baseline_low_light_test",
+      "20261108T060525035370Z_r06_baseline_low_light_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_low_light_test",
+      "20261108T060525035370Z_r02_moe_low_light_test",
+      "20261108T060525035370Z_r03_moe_low_light_test",
+      "20261108T060525035370Z_r04_moe_low_light_test",
+      "20261108T060525035370Z_r05_moe_low_light_test",
+      "20261108T060525035370Z_r06_moe_low_light_test"
+    ],
+    "moe_minus_baseline": [
+      0.0005562241871233517,
+      0.00042266664622688487,
+      -0.00017946239514791268,
+      0.0005015123577880734,
+      -6.834438465556231e-05,
+      0.0002655421983141972
+    ],
+    "delta_median": 0.00034410442227054104,
+    "delta_min": -0.00017946239514791268,
+    "delta_max": 0.0005562241871233517,
+    "delta_std": 0.0003075280696693302,
+    "delta_iqr": 0.0004666736688108987,
+    "delta_mad": 0.0001847638501851715,
+    "ci95_low": -0.0001239033899017375,
+    "ci95_high": 0.0005288682724557126,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "low_light",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "27ad234d2111d3c4ae43906c59f655470a5dd7a8f22a8b18d3db8fba72290790",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "rpe_translation_rmse_m_1s",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_low_light_test",
+      "20261108T060525035370Z_r02_baseline_low_light_test",
+      "20261108T060525035370Z_r03_baseline_low_light_test",
+      "20261108T060525035370Z_r04_baseline_low_light_test",
+      "20261108T060525035370Z_r05_baseline_low_light_test",
+      "20261108T060525035370Z_r06_baseline_low_light_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_low_light_test",
+      "20261108T060525035370Z_r02_moe_low_light_test",
+      "20261108T060525035370Z_r03_moe_low_light_test",
+      "20261108T060525035370Z_r04_moe_low_light_test",
+      "20261108T060525035370Z_r05_moe_low_light_test",
+      "20261108T060525035370Z_r06_moe_low_light_test"
+    ],
+    "moe_minus_baseline": [
+      0.00106163900478763,
+      0.0006665239640395951,
+      0.0002123727530457236,
+      0.0009070932580224882,
+      0.00026610760649420015,
+      -4.1207557712178225e-05
+    ],
+    "delta_median": 0.00046631578526689765,
+    "delta_min": -4.1207557712178225e-05,
+    "delta_max": 0.00106163900478763,
+    "delta_std": 0.0004332106843436183,
+    "delta_iqr": 0.0006211444681189222,
+    "delta_mad": 0.0003473602524883823,
+    "ci95_low": 8.558259766677269e-05,
+    "ci95_high": 0.0009843661314050591,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "low_light",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "27ad234d2111d3c4ae43906c59f655470a5dd7a8f22a8b18d3db8fba72290790",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "rpe_rotation_rmse_deg_1s",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_low_light_test",
+      "20261108T060525035370Z_r02_baseline_low_light_test",
+      "20261108T060525035370Z_r03_baseline_low_light_test",
+      "20261108T060525035370Z_r04_baseline_low_light_test",
+      "20261108T060525035370Z_r05_baseline_low_light_test",
+      "20261108T060525035370Z_r06_baseline_low_light_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_low_light_test",
+      "20261108T060525035370Z_r02_moe_low_light_test",
+      "20261108T060525035370Z_r03_moe_low_light_test",
+      "20261108T060525035370Z_r04_moe_low_light_test",
+      "20261108T060525035370Z_r05_moe_low_light_test",
+      "20261108T060525035370Z_r06_moe_low_light_test"
+    ],
+    "moe_minus_baseline": [
+      0.05773190340438472,
+      0.038355574772444445,
+      0.015812733325765604,
+      0.0904707437772988,
+      0.02111531120521537,
+      0.007789516943900954
+    ],
+    "delta_median": 0.029735442988829908,
+    "delta_min": 0.007789516943900954,
+    "delta_max": 0.0904707437772988,
+    "delta_std": 0.031083454579768247,
+    "delta_iqr": 0.035749443450771606,
+    "delta_mad": 0.01793431785399663,
+    "ci95_low": 0.011801125134833279,
+    "ci95_high": 0.07410132359084176,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "low_light",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "27ad234d2111d3c4ae43906c59f655470a5dd7a8f22a8b18d3db8fba72290790",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "tracking_mean_ms",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_low_light_test",
+      "20261108T060525035370Z_r02_baseline_low_light_test",
+      "20261108T060525035370Z_r03_baseline_low_light_test",
+      "20261108T060525035370Z_r04_baseline_low_light_test",
+      "20261108T060525035370Z_r05_baseline_low_light_test",
+      "20261108T060525035370Z_r06_baseline_low_light_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_low_light_test",
+      "20261108T060525035370Z_r02_moe_low_light_test",
+      "20261108T060525035370Z_r03_moe_low_light_test",
+      "20261108T060525035370Z_r04_moe_low_light_test",
+      "20261108T060525035370Z_r05_moe_low_light_test",
+      "20261108T060525035370Z_r06_moe_low_light_test"
+    ],
+    "moe_minus_baseline": [
+      3.4511158739495755,
+      2.9138164705882392,
+      2.107573403361343,
+      2.880519781512602,
+      2.167862613445376,
+      3.3891663613445377
+    ],
+    "delta_median": 2.8971681260504205,
+    "delta_min": 2.107573403361343,
+    "delta_max": 3.4511158739495755,
+    "delta_std": 0.5775015339208386,
+    "delta_iqr": 0.9243019831932808,
+    "delta_mad": 0.5229729915966361,
+    "ci95_low": 2.1377180084033593,
+    "ci95_high": 3.4201411176470566,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "low_light",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "27ad234d2111d3c4ae43906c59f655470a5dd7a8f22a8b18d3db8fba72290790",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "tracking_median_ms",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_low_light_test",
+      "20261108T060525035370Z_r02_baseline_low_light_test",
+      "20261108T060525035370Z_r03_baseline_low_light_test",
+      "20261108T060525035370Z_r04_baseline_low_light_test",
+      "20261108T060525035370Z_r05_baseline_low_light_test",
+      "20261108T060525035370Z_r06_baseline_low_light_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_low_light_test",
+      "20261108T060525035370Z_r02_moe_low_light_test",
+      "20261108T060525035370Z_r03_moe_low_light_test",
+      "20261108T060525035370Z_r04_moe_low_light_test",
+      "20261108T060525035370Z_r05_moe_low_light_test",
+      "20261108T060525035370Z_r06_moe_low_light_test"
+    ],
+    "moe_minus_baseline": [
+      2.584401999999999,
+      2.3600700000000003,
+      1.8229349999999993,
+      2.5469420000000014,
+      1.9389270000000014,
+      2.5533069999999984
+    ],
+    "delta_median": 2.453506000000001,
+    "delta_min": 1.8229349999999993,
+    "delta_max": 2.584401999999999,
+    "delta_std": 0.33692586514627587,
+    "delta_iqr": 0.507502999999998,
+    "delta_mad": 0.11534849999999786,
+    "ci95_low": 1.8809310000000004,
+    "ci95_high": 2.5688544999999987,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "low_light",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "27ad234d2111d3c4ae43906c59f655470a5dd7a8f22a8b18d3db8fba72290790",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "tracking_p95_ms",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_low_light_test",
+      "20261108T060525035370Z_r02_baseline_low_light_test",
+      "20261108T060525035370Z_r03_baseline_low_light_test",
+      "20261108T060525035370Z_r04_baseline_low_light_test",
+      "20261108T060525035370Z_r05_baseline_low_light_test",
+      "20261108T060525035370Z_r06_baseline_low_light_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_low_light_test",
+      "20261108T060525035370Z_r02_moe_low_light_test",
+      "20261108T060525035370Z_r03_moe_low_light_test",
+      "20261108T060525035370Z_r04_moe_low_light_test",
+      "20261108T060525035370Z_r05_moe_low_light_test",
+      "20261108T060525035370Z_r06_moe_low_light_test"
+    ],
+    "moe_minus_baseline": [
+      6.384664400000009,
+      5.3225315,
+      0.7085274999999989,
+      4.911622100000006,
+      -0.07200390000000212,
+      4.5939486999999986
+    ],
+    "delta_median": 4.752785400000002,
+    "delta_min": -0.07200390000000212,
+    "delta_max": 6.384664400000009,
+    "delta_std": 2.655696721822188,
+    "delta_iqr": 3.539921350000003,
+    "delta_mad": 1.1008125500000023,
+    "ci95_low": 0.3182617999999984,
+    "ci95_high": 5.853597950000005,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "low_light",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "27ad234d2111d3c4ae43906c59f655470a5dd7a8f22a8b18d3db8fba72290790",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "tracking_p99_ms",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_low_light_test",
+      "20261108T060525035370Z_r02_baseline_low_light_test",
+      "20261108T060525035370Z_r03_baseline_low_light_test",
+      "20261108T060525035370Z_r04_baseline_low_light_test",
+      "20261108T060525035370Z_r05_baseline_low_light_test",
+      "20261108T060525035370Z_r06_baseline_low_light_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_low_light_test",
+      "20261108T060525035370Z_r02_moe_low_light_test",
+      "20261108T060525035370Z_r03_moe_low_light_test",
+      "20261108T060525035370Z_r04_moe_low_light_test",
+      "20261108T060525035370Z_r05_moe_low_light_test",
+      "20261108T060525035370Z_r06_moe_low_light_test"
+    ],
+    "moe_minus_baseline": [
+      3.5151610600000005,
+      14.031224259999988,
+      6.424485799999999,
+      2.83564912000001,
+      8.998470019999939,
+      6.72311856000001
+    ],
+    "delta_median": 6.573802180000005,
+    "delta_min": 2.83564912000001,
+    "delta_max": 14.031224259999988,
+    "delta_std": 4.081159503784983,
+    "delta_iqr": 4.187139909999957,
+    "delta_mad": 2.741654479999969,
+    "ci95_low": 3.1754050900000053,
+    "ci95_high": 11.514847139999963,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "motion_blur",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "b79acef7e1a64aa8a7f1e1cfec693d75c0daaed50a5b5d42477f17d3dd3ebcfc",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "ate_rmse_m",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_motion_blur_test",
+      "20261108T060525035370Z_r02_baseline_motion_blur_test",
+      "20261108T060525035370Z_r03_baseline_motion_blur_test",
+      "20261108T060525035370Z_r04_baseline_motion_blur_test",
+      "20261108T060525035370Z_r05_baseline_motion_blur_test",
+      "20261108T060525035370Z_r06_baseline_motion_blur_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_motion_blur_test",
+      "20261108T060525035370Z_r02_moe_motion_blur_test",
+      "20261108T060525035370Z_r03_moe_motion_blur_test",
+      "20261108T060525035370Z_r04_moe_motion_blur_test",
+      "20261108T060525035370Z_r05_moe_motion_blur_test",
+      "20261108T060525035370Z_r06_moe_motion_blur_test"
+    ],
+    "moe_minus_baseline": [
+      -0.0002942859602594432,
+      -0.0002601980268234286,
+      -0.0008148441313315146,
+      -0.0003443662825937145,
+      -0.0005429701977597984,
+      -0.0005010119553688682
+    ],
+    "delta_median": -0.00042268911898129136,
+    "delta_min": -0.0008148441313315146,
+    "delta_max": -0.0002601980268234286,
+    "delta_std": 0.00020747656256070546,
+    "delta_iqr": 0.00022567459631905483,
+    "delta_mad": 0.0001243421187501776,
+    "ci95_low": -0.0006789071645456565,
+    "ci95_high": -0.0002772419935414359,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "motion_blur",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "b79acef7e1a64aa8a7f1e1cfec693d75c0daaed50a5b5d42477f17d3dd3ebcfc",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "rpe_translation_rmse_m_1s",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_motion_blur_test",
+      "20261108T060525035370Z_r02_baseline_motion_blur_test",
+      "20261108T060525035370Z_r03_baseline_motion_blur_test",
+      "20261108T060525035370Z_r04_baseline_motion_blur_test",
+      "20261108T060525035370Z_r05_baseline_motion_blur_test",
+      "20261108T060525035370Z_r06_baseline_motion_blur_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_motion_blur_test",
+      "20261108T060525035370Z_r02_moe_motion_blur_test",
+      "20261108T060525035370Z_r03_moe_motion_blur_test",
+      "20261108T060525035370Z_r04_moe_motion_blur_test",
+      "20261108T060525035370Z_r05_moe_motion_blur_test",
+      "20261108T060525035370Z_r06_moe_motion_blur_test"
+    ],
+    "moe_minus_baseline": [
+      -0.0007187324500318917,
+      -0.00021880215171215037,
+      -0.0011513828933465923,
+      -0.0007793789981161564,
+      -0.0005176506148558135,
+      -0.0004769334106391916
+    ],
+    "delta_median": -0.0006181915324438526,
+    "delta_min": -0.0011513828933465923,
+    "delta_max": -0.00021880215171215037,
+    "delta_std": 0.00031812520378051915,
+    "delta_iqr": 0.0002771046494017431,
+    "delta_mad": 0.0001512227937384824,
+    "ci95_low": -0.0009653809457313743,
+    "ci95_high": -0.000347867781175671,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "motion_blur",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "b79acef7e1a64aa8a7f1e1cfec693d75c0daaed50a5b5d42477f17d3dd3ebcfc",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "rpe_rotation_rmse_deg_1s",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_motion_blur_test",
+      "20261108T060525035370Z_r02_baseline_motion_blur_test",
+      "20261108T060525035370Z_r03_baseline_motion_blur_test",
+      "20261108T060525035370Z_r04_baseline_motion_blur_test",
+      "20261108T060525035370Z_r05_baseline_motion_blur_test",
+      "20261108T060525035370Z_r06_baseline_motion_blur_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_motion_blur_test",
+      "20261108T060525035370Z_r02_moe_motion_blur_test",
+      "20261108T060525035370Z_r03_moe_motion_blur_test",
+      "20261108T060525035370Z_r04_moe_motion_blur_test",
+      "20261108T060525035370Z_r05_moe_motion_blur_test",
+      "20261108T060525035370Z_r06_moe_motion_blur_test"
+    ],
+    "moe_minus_baseline": [
+      -0.019226656220356686,
+      0.0067672639141035384,
+      -0.03819913905255268,
+      -0.030532694005502403,
+      0.005472661996202666,
+      -0.006155995140661896
+    ],
+    "delta_median": -0.012691325680509291,
+    "delta_min": -0.03819913905255268,
+    "delta_max": 0.0067672639141035384,
+    "delta_std": 0.018748256176070042,
+    "delta_iqr": 0.0302716822712025,
+    "delta_mad": 0.018002678000852534,
+    "ci95_low": -0.03436591652902754,
+    "ci95_high": 0.006119962955153102,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "motion_blur",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "b79acef7e1a64aa8a7f1e1cfec693d75c0daaed50a5b5d42477f17d3dd3ebcfc",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "tracking_mean_ms",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_motion_blur_test",
+      "20261108T060525035370Z_r02_baseline_motion_blur_test",
+      "20261108T060525035370Z_r03_baseline_motion_blur_test",
+      "20261108T060525035370Z_r04_baseline_motion_blur_test",
+      "20261108T060525035370Z_r05_baseline_motion_blur_test",
+      "20261108T060525035370Z_r06_baseline_motion_blur_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_motion_blur_test",
+      "20261108T060525035370Z_r02_moe_motion_blur_test",
+      "20261108T060525035370Z_r03_moe_motion_blur_test",
+      "20261108T060525035370Z_r04_moe_motion_blur_test",
+      "20261108T060525035370Z_r05_moe_motion_blur_test",
+      "20261108T060525035370Z_r06_moe_motion_blur_test"
+    ],
+    "moe_minus_baseline": [
+      2.3637626974789896,
+      1.720021957983196,
+      2.3133947310924405,
+      1.7773615798319327,
+      2.0963839411764695,
+      1.2347819327731067
+    ],
+    "delta_median": 1.936872760504201,
+    "delta_min": 1.2347819327731067,
+    "delta_max": 2.3637626974789896,
+    "delta_std": 0.42722891466104684,
+    "delta_iqr": 0.5247851701680677,
+    "delta_mad": 0.2966863865546223,
+    "ci95_low": 1.4774019453781513,
+    "ci95_high": 2.338578714285715,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "motion_blur",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "b79acef7e1a64aa8a7f1e1cfec693d75c0daaed50a5b5d42477f17d3dd3ebcfc",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "tracking_median_ms",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_motion_blur_test",
+      "20261108T060525035370Z_r02_baseline_motion_blur_test",
+      "20261108T060525035370Z_r03_baseline_motion_blur_test",
+      "20261108T060525035370Z_r04_baseline_motion_blur_test",
+      "20261108T060525035370Z_r05_baseline_motion_blur_test",
+      "20261108T060525035370Z_r06_baseline_motion_blur_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_motion_blur_test",
+      "20261108T060525035370Z_r02_moe_motion_blur_test",
+      "20261108T060525035370Z_r03_moe_motion_blur_test",
+      "20261108T060525035370Z_r04_moe_motion_blur_test",
+      "20261108T060525035370Z_r05_moe_motion_blur_test",
+      "20261108T060525035370Z_r06_moe_motion_blur_test"
+    ],
+    "moe_minus_baseline": [
+      1.8758870000000005,
+      1.573046999999999,
+      1.9176889999999993,
+      1.8740629999999996,
+      2.1339299999999994,
+      1.677392000000001
+    ],
+    "delta_median": 1.874975,
+    "delta_min": 1.573046999999999,
+    "delta_max": 2.1339299999999994,
+    "delta_std": 0.196244655581411,
+    "delta_iqr": 0.1806787499999989,
+    "delta_mad": 0.1201484999999991,
+    "ci95_low": 1.6252195,
+    "ci95_high": 2.0258094999999994,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "motion_blur",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "b79acef7e1a64aa8a7f1e1cfec693d75c0daaed50a5b5d42477f17d3dd3ebcfc",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "tracking_p95_ms",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_motion_blur_test",
+      "20261108T060525035370Z_r02_baseline_motion_blur_test",
+      "20261108T060525035370Z_r03_baseline_motion_blur_test",
+      "20261108T060525035370Z_r04_baseline_motion_blur_test",
+      "20261108T060525035370Z_r05_baseline_motion_blur_test",
+      "20261108T060525035370Z_r06_baseline_motion_blur_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_motion_blur_test",
+      "20261108T060525035370Z_r02_moe_motion_blur_test",
+      "20261108T060525035370Z_r03_moe_motion_blur_test",
+      "20261108T060525035370Z_r04_moe_motion_blur_test",
+      "20261108T060525035370Z_r05_moe_motion_blur_test",
+      "20261108T060525035370Z_r06_moe_motion_blur_test"
+    ],
+    "moe_minus_baseline": [
+      6.059725500000001,
+      2.018892000000001,
+      4.924821900000003,
+      0.45056029999999936,
+      2.8402255999999984,
+      -2.2007928999999997
+    ],
+    "delta_median": 2.4295587999999997,
+    "delta_min": -2.2007928999999997,
+    "delta_max": 6.059725500000001,
+    "delta_std": 3.00197617420128,
+    "delta_iqr": 3.561029600000002,
+    "delta_mad": 2.237130800000002,
+    "ci95_low": -0.8751163000000002,
+    "ci95_high": 5.492273700000002,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "motion_blur",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "b79acef7e1a64aa8a7f1e1cfec693d75c0daaed50a5b5d42477f17d3dd3ebcfc",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "tracking_p99_ms",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_motion_blur_test",
+      "20261108T060525035370Z_r02_baseline_motion_blur_test",
+      "20261108T060525035370Z_r03_baseline_motion_blur_test",
+      "20261108T060525035370Z_r04_baseline_motion_blur_test",
+      "20261108T060525035370Z_r05_baseline_motion_blur_test",
+      "20261108T060525035370Z_r06_baseline_motion_blur_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_motion_blur_test",
+      "20261108T060525035370Z_r02_moe_motion_blur_test",
+      "20261108T060525035370Z_r03_moe_motion_blur_test",
+      "20261108T060525035370Z_r04_moe_motion_blur_test",
+      "20261108T060525035370Z_r05_moe_motion_blur_test",
+      "20261108T060525035370Z_r06_moe_motion_blur_test"
+    ],
+    "moe_minus_baseline": [
+      5.17536718000002,
+      1.905226360000004,
+      4.201145019999988,
+      1.9398273199999885,
+      0.795222319999997,
+      -1.9789586199999967
+    ],
+    "delta_median": 1.9225268399999962,
+    "delta_min": -1.9789586199999967,
+    "delta_max": 5.17536718000002,
+    "delta_std": 2.538659542600933,
+    "delta_iqr": 2.563092264999989,
+    "delta_mad": 1.7029613499999954,
+    "ci95_low": -0.5918681499999998,
+    "ci95_high": 4.688256100000004,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "rain",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "578d067ad3fe45410c1488f76eaf44f8c48d008961b8200017a91f89863e3b04",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "ate_rmse_m",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_rain_test",
+      "20261108T060525035370Z_r02_baseline_rain_test",
+      "20261108T060525035370Z_r03_baseline_rain_test",
+      "20261108T060525035370Z_r04_baseline_rain_test",
+      "20261108T060525035370Z_r05_baseline_rain_test",
+      "20261108T060525035370Z_r06_baseline_rain_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_rain_test",
+      "20261108T060525035370Z_r02_moe_rain_test",
+      "20261108T060525035370Z_r03_moe_rain_test",
+      "20261108T060525035370Z_r04_moe_rain_test",
+      "20261108T060525035370Z_r05_moe_rain_test",
+      "20261108T060525035370Z_r06_moe_rain_test"
+    ],
+    "moe_minus_baseline": [
+      0.00014685232935574867,
+      0.00012074440247049258,
+      0.00023868744775827535,
+      0.0003722266945078989,
+      9.656355854602283e-05,
+      0.00016136361760304887
+    ],
+    "delta_median": 0.00015410797347939877,
+    "delta_min": 9.656355854602283e-05,
+    "delta_max": 0.0003722266945078989,
+    "delta_std": 0.00010176776644796429,
+    "delta_iqr": 9.208510602766212e-05,
+    "delta_mad": 4.545399297114106e-05,
+    "ci95_low": 0.00010865398050825771,
+    "ci95_high": 0.00030545707113308713,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "rain",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "578d067ad3fe45410c1488f76eaf44f8c48d008961b8200017a91f89863e3b04",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "rpe_translation_rmse_m_1s",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_rain_test",
+      "20261108T060525035370Z_r02_baseline_rain_test",
+      "20261108T060525035370Z_r03_baseline_rain_test",
+      "20261108T060525035370Z_r04_baseline_rain_test",
+      "20261108T060525035370Z_r05_baseline_rain_test",
+      "20261108T060525035370Z_r06_baseline_rain_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_rain_test",
+      "20261108T060525035370Z_r02_moe_rain_test",
+      "20261108T060525035370Z_r03_moe_rain_test",
+      "20261108T060525035370Z_r04_moe_rain_test",
+      "20261108T060525035370Z_r05_moe_rain_test",
+      "20261108T060525035370Z_r06_moe_rain_test"
+    ],
+    "moe_minus_baseline": [
+      0.000386683178638993,
+      -0.00024005481793912611,
+      0.0012314008812471852,
+      0.00033981944901887405,
+      0.0005703365802030066,
+      0.0003964164954037234
+    ],
+    "delta_median": 0.0003915498370213582,
+    "delta_min": -0.00024005481793912611,
+    "delta_max": 0.0012314008812471852,
+    "delta_std": 0.00047333377854483146,
+    "delta_iqr": 0.000175321177579282,
+    "delta_mad": 0.00011525856559206626,
+    "ci95_low": 4.988231553987397e-05,
+    "ci95_high": 0.0009008687307250959,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "rain",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "578d067ad3fe45410c1488f76eaf44f8c48d008961b8200017a91f89863e3b04",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "rpe_rotation_rmse_deg_1s",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_rain_test",
+      "20261108T060525035370Z_r02_baseline_rain_test",
+      "20261108T060525035370Z_r03_baseline_rain_test",
+      "20261108T060525035370Z_r04_baseline_rain_test",
+      "20261108T060525035370Z_r05_baseline_rain_test",
+      "20261108T060525035370Z_r06_baseline_rain_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_rain_test",
+      "20261108T060525035370Z_r02_moe_rain_test",
+      "20261108T060525035370Z_r03_moe_rain_test",
+      "20261108T060525035370Z_r04_moe_rain_test",
+      "20261108T060525035370Z_r05_moe_rain_test",
+      "20261108T060525035370Z_r06_moe_rain_test"
+    ],
+    "moe_minus_baseline": [
+      0.024052529366484943,
+      0.01656646141213991,
+      0.05947754840935948,
+      0.04597821887712161,
+      0.036827182748336074,
+      0.03141686304837099
+    ],
+    "delta_median": 0.03412202289835353,
+    "delta_min": 0.01656646141213991,
+    "delta_max": 0.05947754840935948,
+    "delta_std": 0.015442687029133276,
+    "delta_iqr": 0.017796847057968773,
+    "delta_mad": 0.010962844755318335,
+    "ci95_low": 0.020309495389312426,
+    "ci95_high": 0.05272788364324055,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "rain",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "578d067ad3fe45410c1488f76eaf44f8c48d008961b8200017a91f89863e3b04",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "tracking_mean_ms",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_rain_test",
+      "20261108T060525035370Z_r02_baseline_rain_test",
+      "20261108T060525035370Z_r03_baseline_rain_test",
+      "20261108T060525035370Z_r04_baseline_rain_test",
+      "20261108T060525035370Z_r05_baseline_rain_test",
+      "20261108T060525035370Z_r06_baseline_rain_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_rain_test",
+      "20261108T060525035370Z_r02_moe_rain_test",
+      "20261108T060525035370Z_r03_moe_rain_test",
+      "20261108T060525035370Z_r04_moe_rain_test",
+      "20261108T060525035370Z_r05_moe_rain_test",
+      "20261108T060525035370Z_r06_moe_rain_test"
+    ],
+    "moe_minus_baseline": [
+      1.7754083949579904,
+      2.8296868235294106,
+      2.175589537815126,
+      3.666961159663863,
+      3.6292578067226913,
+      2.4286469495798286
+    ],
+    "delta_median": 2.6291668865546196,
+    "delta_min": 1.7754083949579904,
+    "delta_max": 3.666961159663863,
+    "delta_std": 0.775022692902018,
+    "delta_iqr": 1.1905111701680693,
+    "delta_mad": 0.6536679201680613,
+    "ci95_low": 1.9754989663865583,
+    "ci95_high": 3.648109483193277,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "rain",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "578d067ad3fe45410c1488f76eaf44f8c48d008961b8200017a91f89863e3b04",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "tracking_median_ms",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_rain_test",
+      "20261108T060525035370Z_r02_baseline_rain_test",
+      "20261108T060525035370Z_r03_baseline_rain_test",
+      "20261108T060525035370Z_r04_baseline_rain_test",
+      "20261108T060525035370Z_r05_baseline_rain_test",
+      "20261108T060525035370Z_r06_baseline_rain_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_rain_test",
+      "20261108T060525035370Z_r02_moe_rain_test",
+      "20261108T060525035370Z_r03_moe_rain_test",
+      "20261108T060525035370Z_r04_moe_rain_test",
+      "20261108T060525035370Z_r05_moe_rain_test",
+      "20261108T060525035370Z_r06_moe_rain_test"
+    ],
+    "moe_minus_baseline": [
+      2.193614,
+      2.3046950000000006,
+      2.4033370000000005,
+      3.4150650000000002,
+      3.003160000000001,
+      2.6063009999999984
+    ],
+    "delta_median": 2.5048189999999995,
+    "delta_min": 2.193614,
+    "delta_max": 3.4150650000000002,
+    "delta_std": 0.46908597074566205,
+    "delta_iqr": 0.5745897499999999,
+    "delta_mad": 0.2556644999999991,
+    "ci95_low": 2.2491545000000004,
+    "ci95_high": 3.2091125000000007,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "rain",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "578d067ad3fe45410c1488f76eaf44f8c48d008961b8200017a91f89863e3b04",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "tracking_p95_ms",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_rain_test",
+      "20261108T060525035370Z_r02_baseline_rain_test",
+      "20261108T060525035370Z_r03_baseline_rain_test",
+      "20261108T060525035370Z_r04_baseline_rain_test",
+      "20261108T060525035370Z_r05_baseline_rain_test",
+      "20261108T060525035370Z_r06_baseline_rain_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_rain_test",
+      "20261108T060525035370Z_r02_moe_rain_test",
+      "20261108T060525035370Z_r03_moe_rain_test",
+      "20261108T060525035370Z_r04_moe_rain_test",
+      "20261108T060525035370Z_r05_moe_rain_test",
+      "20261108T060525035370Z_r06_moe_rain_test"
+    ],
+    "moe_minus_baseline": [
+      0.17418899999999482,
+      4.7056298000000005,
+      -0.7092871999999986,
+      2.4722891999999987,
+      5.342056700000004,
+      0.7179866999999973
+    ],
+    "delta_median": 1.595137949999998,
+    "delta_min": -0.7092871999999986,
+    "delta_max": 5.342056700000004,
+    "delta_std": 2.4878857442819897,
+    "delta_iqr": 3.8371562250000046,
+    "delta_mad": 1.86268705,
+    "ci95_low": -0.26754910000000187,
+    "ci95_high": 5.023843250000002,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "rain",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "578d067ad3fe45410c1488f76eaf44f8c48d008961b8200017a91f89863e3b04",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "tracking_p99_ms",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_rain_test",
+      "20261108T060525035370Z_r02_baseline_rain_test",
+      "20261108T060525035370Z_r03_baseline_rain_test",
+      "20261108T060525035370Z_r04_baseline_rain_test",
+      "20261108T060525035370Z_r05_baseline_rain_test",
+      "20261108T060525035370Z_r06_baseline_rain_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_rain_test",
+      "20261108T060525035370Z_r02_moe_rain_test",
+      "20261108T060525035370Z_r03_moe_rain_test",
+      "20261108T060525035370Z_r04_moe_rain_test",
+      "20261108T060525035370Z_r05_moe_rain_test",
+      "20261108T060525035370Z_r06_moe_rain_test"
+    ],
+    "moe_minus_baseline": [
+      -2.2745698200000035,
+      4.36183832,
+      0.04381472000000031,
+      5.9281974199999645,
+      22.100606719999885,
+      1.1248815199999989
+    ],
+    "delta_median": 2.7433599199999996,
+    "delta_min": -2.2745698200000035,
+    "delta_max": 22.100606719999885,
+    "delta_std": 8.785489486910015,
+    "delta_iqr": 5.2225262249999735,
+    "delta_mad": 2.942191349999982,
+    "ci95_low": -1.1153775500000016,
+    "ci95_high": 14.014402069999925,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "rain_low_light",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "05d678f3f671831f85ab1c0276855b5f453e62a3a7412dc2e0f796853ed0e742",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "ate_rmse_m",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_rain_low_light_test",
+      "20261108T060525035370Z_r02_baseline_rain_low_light_test",
+      "20261108T060525035370Z_r03_baseline_rain_low_light_test",
+      "20261108T060525035370Z_r04_baseline_rain_low_light_test",
+      "20261108T060525035370Z_r05_baseline_rain_low_light_test",
+      "20261108T060525035370Z_r06_baseline_rain_low_light_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_rain_low_light_test",
+      "20261108T060525035370Z_r02_moe_rain_low_light_test",
+      "20261108T060525035370Z_r03_moe_rain_low_light_test",
+      "20261108T060525035370Z_r04_moe_rain_low_light_test",
+      "20261108T060525035370Z_r05_moe_rain_low_light_test",
+      "20261108T060525035370Z_r06_moe_rain_low_light_test"
+    ],
+    "moe_minus_baseline": [
+      4.7314358791439824e-05,
+      0.0004369998933533301,
+      0.0002844549969433629,
+      -1.4074442203706149e-05,
+      0.0002939628234908242,
+      0.0003884816656021259
+    ],
+    "delta_median": 0.00028920891021709354,
+    "delta_min": -1.4074442203706149e-05,
+    "delta_max": 0.0004369998933533301,
+    "delta_std": 0.00018298863934392327,
+    "delta_iqr": 0.0002582524367448799,
+    "delta_mad": 0.00012353186926063447,
+    "ci95_low": 1.6619958293866838e-05,
+    "ci95_high": 0.000412740779477728,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "rain_low_light",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "05d678f3f671831f85ab1c0276855b5f453e62a3a7412dc2e0f796853ed0e742",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "rpe_translation_rmse_m_1s",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_rain_low_light_test",
+      "20261108T060525035370Z_r02_baseline_rain_low_light_test",
+      "20261108T060525035370Z_r03_baseline_rain_low_light_test",
+      "20261108T060525035370Z_r04_baseline_rain_low_light_test",
+      "20261108T060525035370Z_r05_baseline_rain_low_light_test",
+      "20261108T060525035370Z_r06_baseline_rain_low_light_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_rain_low_light_test",
+      "20261108T060525035370Z_r02_moe_rain_low_light_test",
+      "20261108T060525035370Z_r03_moe_rain_low_light_test",
+      "20261108T060525035370Z_r04_moe_rain_low_light_test",
+      "20261108T060525035370Z_r05_moe_rain_low_light_test",
+      "20261108T060525035370Z_r06_moe_rain_low_light_test"
+    ],
+    "moe_minus_baseline": [
+      -0.00018812764817592587,
+      0.0009101392119658051,
+      0.0006381457067439599,
+      0.000463614837946727,
+      0.0005247065170202164,
+      0.0004767761624724226
+    ],
+    "delta_median": 0.0005007413397463195,
+    "delta_min": -0.00018812764817592587,
+    "delta_max": 0.0009101392119658051,
+    "delta_std": 0.00036282293021359317,
+    "delta_iqr": 0.00014288074023487314,
+    "delta_mad": 8.726543439861647e-05,
+    "ci95_low": 0.00013774359488540056,
+    "ci95_high": 0.0007741424593548825,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "rain_low_light",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "05d678f3f671831f85ab1c0276855b5f453e62a3a7412dc2e0f796853ed0e742",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "rpe_rotation_rmse_deg_1s",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_rain_low_light_test",
+      "20261108T060525035370Z_r02_baseline_rain_low_light_test",
+      "20261108T060525035370Z_r03_baseline_rain_low_light_test",
+      "20261108T060525035370Z_r04_baseline_rain_low_light_test",
+      "20261108T060525035370Z_r05_baseline_rain_low_light_test",
+      "20261108T060525035370Z_r06_baseline_rain_low_light_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_rain_low_light_test",
+      "20261108T060525035370Z_r02_moe_rain_low_light_test",
+      "20261108T060525035370Z_r03_moe_rain_low_light_test",
+      "20261108T060525035370Z_r04_moe_rain_low_light_test",
+      "20261108T060525035370Z_r05_moe_rain_low_light_test",
+      "20261108T060525035370Z_r06_moe_rain_low_light_test"
+    ],
+    "moe_minus_baseline": [
+      -0.0026378271715652435,
+      0.015332206208392485,
+      0.03032423625650371,
+      0.029765180179671225,
+      0.03020326903339532,
+      0.018514074767816968
+    ],
+    "delta_median": 0.024139627473744096,
+    "delta_min": -0.0026378271715652435,
+    "delta_max": 0.03032423625650371,
+    "delta_std": 0.012978036978389507,
+    "delta_iqr": 0.01396607347171569,
+    "delta_mad": 0.006124125171205419,
+    "ci95_low": 0.006347189518413621,
+    "ci95_high": 0.030263752644949515,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "rain_low_light",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "05d678f3f671831f85ab1c0276855b5f453e62a3a7412dc2e0f796853ed0e742",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "tracking_mean_ms",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_rain_low_light_test",
+      "20261108T060525035370Z_r02_baseline_rain_low_light_test",
+      "20261108T060525035370Z_r03_baseline_rain_low_light_test",
+      "20261108T060525035370Z_r04_baseline_rain_low_light_test",
+      "20261108T060525035370Z_r05_baseline_rain_low_light_test",
+      "20261108T060525035370Z_r06_baseline_rain_low_light_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_rain_low_light_test",
+      "20261108T060525035370Z_r02_moe_rain_low_light_test",
+      "20261108T060525035370Z_r03_moe_rain_low_light_test",
+      "20261108T060525035370Z_r04_moe_rain_low_light_test",
+      "20261108T060525035370Z_r05_moe_rain_low_light_test",
+      "20261108T060525035370Z_r06_moe_rain_low_light_test"
+    ],
+    "moe_minus_baseline": [
+      2.5456652941176543,
+      2.3351414369747925,
+      1.9730560420168146,
+      3.615890084033616,
+      3.3826402100840394,
+      0.9931996470588267
+    ],
+    "delta_median": 2.4404033655462234,
+    "delta_min": 0.9931996470588267,
+    "delta_max": 3.615890084033616,
+    "delta_std": 0.9589235341593223,
+    "delta_iqr": 1.109819090336134,
+    "delta_mad": 0.7047920840336124,
+    "ci95_low": 1.4831278445378206,
+    "ci95_high": 3.4992651470588276,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "rain_low_light",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "05d678f3f671831f85ab1c0276855b5f453e62a3a7412dc2e0f796853ed0e742",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "tracking_median_ms",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_rain_low_light_test",
+      "20261108T060525035370Z_r02_baseline_rain_low_light_test",
+      "20261108T060525035370Z_r03_baseline_rain_low_light_test",
+      "20261108T060525035370Z_r04_baseline_rain_low_light_test",
+      "20261108T060525035370Z_r05_baseline_rain_low_light_test",
+      "20261108T060525035370Z_r06_baseline_rain_low_light_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_rain_low_light_test",
+      "20261108T060525035370Z_r02_moe_rain_low_light_test",
+      "20261108T060525035370Z_r03_moe_rain_low_light_test",
+      "20261108T060525035370Z_r04_moe_rain_low_light_test",
+      "20261108T060525035370Z_r05_moe_rain_low_light_test",
+      "20261108T060525035370Z_r06_moe_rain_low_light_test"
+    ],
+    "moe_minus_baseline": [
+      2.7389769999999984,
+      2.204331,
+      2.2357020000000016,
+      3.1276550000000007,
+      2.3767139999999998,
+      2.177181000000001
+    ],
+    "delta_median": 2.3062080000000007,
+    "delta_min": 2.177181000000001,
+    "delta_max": 3.1276550000000007,
+    "delta_std": 0.38065873295538594,
+    "delta_iqr": 0.4362374999999985,
+    "delta_mad": 0.11545200000000033,
+    "ci95_low": 2.1907560000000004,
+    "ci95_high": 2.9333159999999996,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "rain_low_light",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "05d678f3f671831f85ab1c0276855b5f453e62a3a7412dc2e0f796853ed0e742",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "tracking_p95_ms",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_rain_low_light_test",
+      "20261108T060525035370Z_r02_baseline_rain_low_light_test",
+      "20261108T060525035370Z_r03_baseline_rain_low_light_test",
+      "20261108T060525035370Z_r04_baseline_rain_low_light_test",
+      "20261108T060525035370Z_r05_baseline_rain_low_light_test",
+      "20261108T060525035370Z_r06_baseline_rain_low_light_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_rain_low_light_test",
+      "20261108T060525035370Z_r02_moe_rain_low_light_test",
+      "20261108T060525035370Z_r03_moe_rain_low_light_test",
+      "20261108T060525035370Z_r04_moe_rain_low_light_test",
+      "20261108T060525035370Z_r05_moe_rain_low_light_test",
+      "20261108T060525035370Z_r06_moe_rain_low_light_test"
+    ],
+    "moe_minus_baseline": [
+      4.0122763999999975,
+      2.3187695999999995,
+      0.6950851,
+      5.220781600000002,
+      3.962077100000002,
+      -5.2684121999999896
+    ],
+    "delta_median": 3.1404233500000007,
+    "delta_min": -5.2684121999999896,
+    "delta_max": 5.220781600000002,
+    "delta_std": 3.8136493598006056,
+    "delta_iqr": 2.8987203499999987,
+    "delta_mad": 1.4761056499999992,
+    "ci95_low": -2.2866635499999948,
+    "ci95_high": 4.616529,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T060525035370Z",
+    "condition": "rain_low_light",
+    "split": "test",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "05d678f3f671831f85ab1c0276855b5f453e62a3a7412dc2e0f796853ed0e742",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "tracking_p99_ms",
+    "evaluation_scope": "held-out test",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T060525035370Z_r01_baseline_rain_low_light_test",
+      "20261108T060525035370Z_r02_baseline_rain_low_light_test",
+      "20261108T060525035370Z_r03_baseline_rain_low_light_test",
+      "20261108T060525035370Z_r04_baseline_rain_low_light_test",
+      "20261108T060525035370Z_r05_baseline_rain_low_light_test",
+      "20261108T060525035370Z_r06_baseline_rain_low_light_test"
+    ],
+    "moe_run_ids": [
+      "20261108T060525035370Z_r01_moe_rain_low_light_test",
+      "20261108T060525035370Z_r02_moe_rain_low_light_test",
+      "20261108T060525035370Z_r03_moe_rain_low_light_test",
+      "20261108T060525035370Z_r04_moe_rain_low_light_test",
+      "20261108T060525035370Z_r05_moe_rain_low_light_test",
+      "20261108T060525035370Z_r06_moe_rain_low_light_test"
+    ],
+    "moe_minus_baseline": [
+      4.126389220000014,
+      4.272909999999985,
+      -3.329042219999941,
+      4.913940719999982,
+      17.88976389999994,
+      -15.51685307999998
+    ],
+    "delta_median": 4.19964961,
+    "delta_min": -15.51685307999998,
+    "delta_max": 17.88976389999994,
+    "delta_std": 11.008005057148827,
+    "delta_iqr": 6.218867399999935,
+    "delta_mad": 4.121491469999961,
+    "ci95_low": -9.42294764999996,
+    "ci95_high": 11.401852309999962,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T061516402290Z",
+    "condition": "clean",
+    "split": "full",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "4167f777c48bf6c35dda61615d9b002c9085eb7422b625645a2e9ee1e09a7466",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "ate_rmse_m",
+    "evaluation_scope": "in-sample diagnostic",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T061516402290Z_r01_baseline_clean_full",
+      "20261108T061516402290Z_r02_baseline_clean_full",
+      "20261108T061516402290Z_r03_baseline_clean_full",
+      "20261108T061516402290Z_r04_baseline_clean_full",
+      "20261108T061516402290Z_r05_baseline_clean_full",
+      "20261108T061516402290Z_r06_baseline_clean_full"
+    ],
+    "moe_run_ids": [
+      "20261108T061516402290Z_r01_moe_clean_full",
+      "20261108T061516402290Z_r02_moe_clean_full",
+      "20261108T061516402290Z_r03_moe_clean_full",
+      "20261108T061516402290Z_r04_moe_clean_full",
+      "20261108T061516402290Z_r05_moe_clean_full",
+      "20261108T061516402290Z_r06_moe_clean_full"
+    ],
+    "moe_minus_baseline": [
+      -3.845248953920563e-06,
+      -9.11134689153114e-05,
+      -0.0002460587841078502,
+      -8.825495058977992e-05,
+      2.30189557699767e-06,
+      -0.0005976782702802139
+    ],
+    "delta_median": -8.968420975254566e-05,
+    "delta_min": -0.0005976782702802139,
+    "delta_max": 2.30189557699767e-06,
+    "delta_std": 0.0002275481144644396,
+    "delta_iqr": 0.0001823747809468301,
+    "delta_mad": 8.891253306408421e-05,
+    "ci95_low": -0.0004218685271940321,
+    "ci95_high": -7.716766884614465e-07,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T061516402290Z",
+    "condition": "clean",
+    "split": "full",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "4167f777c48bf6c35dda61615d9b002c9085eb7422b625645a2e9ee1e09a7466",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "rpe_translation_rmse_m_1s",
+    "evaluation_scope": "in-sample diagnostic",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T061516402290Z_r01_baseline_clean_full",
+      "20261108T061516402290Z_r02_baseline_clean_full",
+      "20261108T061516402290Z_r03_baseline_clean_full",
+      "20261108T061516402290Z_r04_baseline_clean_full",
+      "20261108T061516402290Z_r05_baseline_clean_full",
+      "20261108T061516402290Z_r06_baseline_clean_full"
+    ],
+    "moe_run_ids": [
+      "20261108T061516402290Z_r01_moe_clean_full",
+      "20261108T061516402290Z_r02_moe_clean_full",
+      "20261108T061516402290Z_r03_moe_clean_full",
+      "20261108T061516402290Z_r04_moe_clean_full",
+      "20261108T061516402290Z_r05_moe_clean_full",
+      "20261108T061516402290Z_r06_moe_clean_full"
+    ],
+    "moe_minus_baseline": [
+      -0.0005328596321408224,
+      -0.00021871550465936244,
+      -0.0004850460055767815,
+      -1.981493584403589e-05,
+      5.605990503049912e-06,
+      -0.0009390603092708002
+    ],
+    "delta_median": -0.00035188075511807197,
+    "delta_min": -0.0009390603092708002,
+    "delta_max": 5.605990503049912e-06,
+    "delta_std": 0.00036056450699576954,
+    "delta_iqr": 0.00045136614745194467,
+    "delta_mad": 0.0002565223481483933,
+    "ci95_low": -0.0007359599707058113,
+    "ci95_high": -7.104472670492988e-06,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T061516402290Z",
+    "condition": "clean",
+    "split": "full",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "4167f777c48bf6c35dda61615d9b002c9085eb7422b625645a2e9ee1e09a7466",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "rpe_rotation_rmse_deg_1s",
+    "evaluation_scope": "in-sample diagnostic",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T061516402290Z_r01_baseline_clean_full",
+      "20261108T061516402290Z_r02_baseline_clean_full",
+      "20261108T061516402290Z_r03_baseline_clean_full",
+      "20261108T061516402290Z_r04_baseline_clean_full",
+      "20261108T061516402290Z_r05_baseline_clean_full",
+      "20261108T061516402290Z_r06_baseline_clean_full"
+    ],
+    "moe_run_ids": [
+      "20261108T061516402290Z_r01_moe_clean_full",
+      "20261108T061516402290Z_r02_moe_clean_full",
+      "20261108T061516402290Z_r03_moe_clean_full",
+      "20261108T061516402290Z_r04_moe_clean_full",
+      "20261108T061516402290Z_r05_moe_clean_full",
+      "20261108T061516402290Z_r06_moe_clean_full"
+    ],
+    "moe_minus_baseline": [
+      0.005066295319814618,
+      -0.004897414818230139,
+      0.014268801991509594,
+      -0.01663023402861774,
+      -0.0041662959088832885,
+      -0.01815416862053998
+    ],
+    "delta_median": -0.004531855363556714,
+    "delta_min": -0.01815416862053998,
+    "delta_max": 0.014268801991509594,
+    "delta_std": 0.01246273871527082,
+    "delta_iqr": 0.01645517673866098,
+    "delta_mad": 0.01084826467421618,
+    "ci95_low": -0.01739220132457886,
+    "ci95_high": 0.009667548655662106,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T061516402290Z",
+    "condition": "clean",
+    "split": "full",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "4167f777c48bf6c35dda61615d9b002c9085eb7422b625645a2e9ee1e09a7466",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "tracking_mean_ms",
+    "evaluation_scope": "in-sample diagnostic",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T061516402290Z_r01_baseline_clean_full",
+      "20261108T061516402290Z_r02_baseline_clean_full",
+      "20261108T061516402290Z_r03_baseline_clean_full",
+      "20261108T061516402290Z_r04_baseline_clean_full",
+      "20261108T061516402290Z_r05_baseline_clean_full",
+      "20261108T061516402290Z_r06_baseline_clean_full"
+    ],
+    "moe_run_ids": [
+      "20261108T061516402290Z_r01_moe_clean_full",
+      "20261108T061516402290Z_r02_moe_clean_full",
+      "20261108T061516402290Z_r03_moe_clean_full",
+      "20261108T061516402290Z_r04_moe_clean_full",
+      "20261108T061516402290Z_r05_moe_clean_full",
+      "20261108T061516402290Z_r06_moe_clean_full"
+    ],
+    "moe_minus_baseline": [
+      2.663898090909095,
+      2.4902750643939395,
+      2.089113497474747,
+      2.4070671767676792,
+      2.278198218434344,
+      2.6487815656565648
+    ],
+    "delta_median": 2.4486711205808094,
+    "delta_min": 2.089113497474747,
+    "delta_max": 2.663898090909095,
+    "delta_std": 0.22180121357897115,
+    "delta_iqr": 0.29873948232323055,
+    "delta_mad": 0.18529167361111032,
+    "ci95_low": 2.1836558579545455,
+    "ci95_high": 2.65633982828283,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T061516402290Z",
+    "condition": "clean",
+    "split": "full",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "4167f777c48bf6c35dda61615d9b002c9085eb7422b625645a2e9ee1e09a7466",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "tracking_median_ms",
+    "evaluation_scope": "in-sample diagnostic",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T061516402290Z_r01_baseline_clean_full",
+      "20261108T061516402290Z_r02_baseline_clean_full",
+      "20261108T061516402290Z_r03_baseline_clean_full",
+      "20261108T061516402290Z_r04_baseline_clean_full",
+      "20261108T061516402290Z_r05_baseline_clean_full",
+      "20261108T061516402290Z_r06_baseline_clean_full"
+    ],
+    "moe_run_ids": [
+      "20261108T061516402290Z_r01_moe_clean_full",
+      "20261108T061516402290Z_r02_moe_clean_full",
+      "20261108T061516402290Z_r03_moe_clean_full",
+      "20261108T061516402290Z_r04_moe_clean_full",
+      "20261108T061516402290Z_r05_moe_clean_full",
+      "20261108T061516402290Z_r06_moe_clean_full"
+    ],
+    "moe_minus_baseline": [
+      2.701124000000002,
+      2.581469499999999,
+      2.058256,
+      2.3808030000000002,
+      2.2602755000000023,
+      2.530626499999997
+    ],
+    "delta_median": 2.4557147499999985,
+    "delta_min": 2.058256,
+    "delta_max": 2.701124000000002,
+    "delta_std": 0.23462273048820634,
+    "delta_iqr": 0.2783513749999966,
+    "delta_mad": 0.16059699999999832,
+    "ci95_low": 2.159265750000001,
+    "ci95_high": 2.6412967500000004,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T061516402290Z",
+    "condition": "clean",
+    "split": "full",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "4167f777c48bf6c35dda61615d9b002c9085eb7422b625645a2e9ee1e09a7466",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "tracking_p95_ms",
+    "evaluation_scope": "in-sample diagnostic",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T061516402290Z_r01_baseline_clean_full",
+      "20261108T061516402290Z_r02_baseline_clean_full",
+      "20261108T061516402290Z_r03_baseline_clean_full",
+      "20261108T061516402290Z_r04_baseline_clean_full",
+      "20261108T061516402290Z_r05_baseline_clean_full",
+      "20261108T061516402290Z_r06_baseline_clean_full"
+    ],
+    "moe_run_ids": [
+      "20261108T061516402290Z_r01_moe_clean_full",
+      "20261108T061516402290Z_r02_moe_clean_full",
+      "20261108T061516402290Z_r03_moe_clean_full",
+      "20261108T061516402290Z_r04_moe_clean_full",
+      "20261108T061516402290Z_r05_moe_clean_full",
+      "20261108T061516402290Z_r06_moe_clean_full"
+    ],
+    "moe_minus_baseline": [
+      3.851877599999966,
+      2.2052133499999975,
+      2.3167024500000046,
+      2.091005750000015,
+      2.372446700000001,
+      3.6494677999999787
+    ],
+    "delta_median": 2.344574575000003,
+    "delta_min": 2.091005750000015,
+    "delta_max": 3.851877599999966,
+    "delta_std": 0.7854306238190515,
+    "delta_iqr": 1.097126899999985,
+    "delta_mad": 0.19646502499999663,
+    "ci95_low": 2.1481095500000063,
+    "ci95_high": 3.7506726999999724,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  },
+  {
+    "experiment_id": "20261108T061516402290Z",
+    "condition": "clean",
+    "split": "full",
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "protocol_sha256": "4167f777c48bf6c35dda61615d9b002c9085eb7422b625645a2e9ee1e09a7466",
+    "frozen_artifacts_sha256": "b47b3daf97fdd488108fa983f70e3b3691495b5c08782403894a80c01c6edec4",
+    "source_and_binary_variants": {
+      "baseline": [
+        [
+          "compiler_compatibility",
+          "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27"
+        ]
+      ],
+      "moe": [
+        [
+          "compiler_compatibility",
+          "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+        ]
+      ]
+    },
+    "metric": "tracking_p99_ms",
+    "evaluation_scope": "in-sample diagnostic",
+    "scheduled_pairs_observed": 6,
+    "available_pairs": 6,
+    "excluded_pairs": 0,
+    "exclusions": [],
+    "baseline_run_ids": [
+      "20261108T061516402290Z_r01_baseline_clean_full",
+      "20261108T061516402290Z_r02_baseline_clean_full",
+      "20261108T061516402290Z_r03_baseline_clean_full",
+      "20261108T061516402290Z_r04_baseline_clean_full",
+      "20261108T061516402290Z_r05_baseline_clean_full",
+      "20261108T061516402290Z_r06_baseline_clean_full"
+    ],
+    "moe_run_ids": [
+      "20261108T061516402290Z_r01_moe_clean_full",
+      "20261108T061516402290Z_r02_moe_clean_full",
+      "20261108T061516402290Z_r03_moe_clean_full",
+      "20261108T061516402290Z_r04_moe_clean_full",
+      "20261108T061516402290Z_r05_moe_clean_full",
+      "20261108T061516402290Z_r06_moe_clean_full"
+    ],
+    "moe_minus_baseline": [
+      1.3832371000000023,
+      -0.11686521000000383,
+      3.337960219999921,
+      2.6952943800000426,
+      4.256656690000003,
+      4.112103300000001
+    ],
+    "delta_median": 3.016627299999982,
+    "delta_min": -0.11686521000000383,
+    "delta_max": 4.256656690000003,
+    "delta_std": 1.6997484023175249,
+    "delta_iqr": 2.2073161099999687,
+    "delta_mad": 1.1677526950000203,
+    "ci95_low": 0.6331859449999993,
+    "ci95_high": 4.184379995000002,
+    "bootstrap_seed": 2026,
+    "bootstrap_samples": 20000,
+    "uncertainty_status": "descriptive; small sample"
+  }
+]

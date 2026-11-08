@@ -16,6 +16,9 @@ from evo.core import metrics, sync
 from evo.tools import file_interface
 
 from scripts.run_benchmark import environment
+from scripts.repeated_statistics import (
+    add_paired_differences, aggregate_runs, digest, paired_uncertainty, run_identity,
+)
 from scripts.verify_upstream import verify
 
 COLORS = ("#61A9BD", "#CED14E", "#44986D", "#DD83C9", "#1F74AD")
@@ -164,6 +167,7 @@ def plot_frame_series(log, run_id, plots):
 def comparison_plots(summary, plots):
     if summary.empty:
         return
+    summary = summary[summary["is_repeated_run"] & summary["frozen_artifacts_sha256"].notna()]
     for metric, name, ylabel in (
         ("ate_rmse_m", "ate_comparison", "ATE RMSE (m; SE(3), no scale correction)"),
         ("tracking_mean_ms", "latency_comparison", "Mean TrackRGBD latency (ms)"),
@@ -173,17 +177,21 @@ def comparison_plots(summary, plots):
     ):
         if metric not in summary or summary[metric].notna().sum() == 0:
             continue
-        # Do not mix full-sequence diagnostic runs with held-out test runs.
-        for split in summary["split"].unique():
-            subset = summary[summary["split"] == split]
-            pivot = subset.pivot_table(index="condition", columns="mode", values=metric, aggfunc="last")
+        # A plot is one frozen protocol/cohort, never an implicit latest-run selection.
+        fields = ["experiment_id", "condition", "split", "checkpoint_sha256",
+                  "source_variant", "protocol_sha256", "frozen_artifacts_sha256"]
+        for identity, subset in summary.groupby(fields, dropna=False):
+            subset = subset[(subset["status"] == "completed") & (subset["actual_cpp_execution"] == True)]
+            pivot = subset.pivot_table(index="condition", columns="mode", values=metric, aggfunc="median")
             if pivot.empty:
                 continue
             axis = pivot.plot(kind="bar", color=COLORS[:2], figsize=(9, 4), rot=25)
-            axis.set(ylabel=ylabel, xlabel=f"Condition ({split} split)", title=name.replace("_", " "))
+            split = identity[2]
+            axis.set(ylabel=ylabel, xlabel=f"Condition ({split} split)",
+                     title=name.replace("_", " ") + " — run medians")
             axis.set_ylim(bottom=0)
             axis.figure.tight_layout()
-            axis.figure.savefig(plots / f"{name}_{split}.png", dpi=150)
+            axis.figure.savefig(plots / f"{name}_{split}_{digest([str(v) for v in identity])[:12]}.png", dpi=150)
             plt.close(axis.figure)
 
 
@@ -208,31 +216,58 @@ def write_report(config, output, rows, destination):
     history = json.loads(history_path.read_text()) if history_path.is_file() else []
     manifest_path = Path("models/onnx_manifest.json")
     manifest = json.loads(manifest_path.read_text()) if manifest_path.is_file() else {}
-    references = {(r["condition"], r["split"]): r for r in rows if r["mode"] == "baseline"}
-    paired = [(r, references[(r["condition"], "test")]) for r in rows
-              if r["mode"] == "moe" and r["split"] == "test"
-              and (r["condition"], "test") in references
-              and r.get("ate_rmse_m") is not None
-              and references[(r["condition"], "test")].get("ate_rmse_m") is not None]
-    findings = []
-    if paired:
-        better = sum(m["ate_rmse_m"] < b["ate_rmse_m"] for m, b in paired)
-        worse = sum(m["ate_rmse_m"] > b["ate_rmse_m"] for m, b in paired)
-        findings = [
-            "## Key findings from actual runs", "",
-            f"- Held-out ATE improved in {better}/{len(paired)} paired conditions and worsened in {worse}/{len(paired)}. These are single-run observations, not a consistent weather-robustness improvement.",
-        ]
-        differences = [m["moe_overhead_mean_tracking_ms"] for m, _ in paired if m.get("moe_overhead_mean_tracking_ms") is not None]
-        if differences:
-            findings.append(f"- Paired mean TrackRGBD latency differences (MoE minus baseline): {min(differences):.3f} to {max(differences):.3f} ms.")
-        actual = [r for r in rows if r.get("actual_cpp_execution")]
-        findings.append(f"- {len(actual)} actual native runs; {sum(r.get('frames_processed', 0) for r in actual)} RGB-D frame processings across repeated conditions/modes, not that many unique source frames.")
-        if actual and all(r.get("tracked_frames_percent") == 100 for r in actual):
-            findings.append("- Both versions tracked every frame in these runs. No tracking-coverage improvement is demonstrated by this test.")
-        findings.extend([
-            "- Full-sequence clean MoE results are **in-sample diagnostics**, because part of that sequence was used in training. Only the contiguous held-out rows are generalization tests.",
-            "- The retained checkpoint is a short smoke-validation training run, not a converged production model. No industry-leading or statistically significant result is claimed.", "",
-        ])
+    aggregates = aggregate_runs(rows)
+    pairs = paired_uncertainty(rows)
+    repeated = [r for r in rows if r["is_repeated_run"]]
+    heldout_ate = [p for p in pairs if p["split"] == "test" and p["metric"] == "ate_rmse_m" and p["available_pairs"]]
+    actual = [r for r in rows if r.get("actual_cpp_execution")]
+    findings = [
+        "## Key findings from actual runs", "",
+        f"- {len(repeated)} repeated-run attempts retained: {sum(r['status'] == 'completed' for r in repeated)} completed and {sum(r['status'] != 'completed' for r in repeated)} failed/incomplete. {len(actual)} actual native executions across all retained evidence; older blocked attempts also remain visible.",
+        "- Original single-run measurements and narrative are preserved unchanged in `results/single_run_summary.csv` and `results/single_run_report.md`. They are not counted as additional paired repetitions.",
+        "- Full-sequence MoE results are **in-sample diagnostics**. Only the contiguous held-out test rows assess generalization within this synthetic-weather sequence.",
+        "- The fixed checkpoint is a short smoke-validation training run, not a converged model. No real-weather or industry-leading result is claimed.",
+    ]
+    if heldout_ate:
+        findings.append(
+            f"- Held-out paired median ATE decreased in {sum(p['delta_median'] < 0 for p in heldout_ate)}/{len(heldout_ate)} cohorts "
+            f"and increased in {sum(p['delta_median'] > 0 for p in heldout_ate)}/{len(heldout_ate)}. "
+            "Inspect the variation and paired intervals below; this is not a significance claim.")
+        overlapping = sum(p["ci95_low"] is not None and p["ci95_low"] <= 0 <= p["ci95_high"] for p in heldout_ate)
+        findings.append(
+            f"- ATE paired intervals include zero in {overlapping}/{len(heldout_ate)} held-out cohorts. "
+            "Small single-run differences do not establish a uniform accuracy improvement.")
+    heldout_latency = [p for p in pairs if p["split"] == "test" and p["metric"] == "tracking_mean_ms" and p["available_pairs"]]
+    if heldout_latency:
+        overheads = [p["delta_median"] for p in heldout_latency]
+        findings.append(
+            f"- Held-out paired median TrackRGBD overhead (MoE minus baseline): {min(overheads):.3f} to {max(overheads):.3f} ms. "
+            f"{sum(p['ci95_low'] is not None and p['ci95_low'] > 0 for p in heldout_latency)}/{len(heldout_latency)} "
+            "descriptive intervals are above zero. These remain shared-container timing observations.")
+    findings.extend([
+        "", "## Repeated-run protocol and uncertainty", "",
+        "- Default: six repetitions, with three baseline-first and three MoE-first pairs per condition. Seeded randomization changes condition/mode execution order, never chronological frame order.",
+        "- Each adjacent baseline/MoE pair uses the same recorded native seed; seeds vary across repetitions. Schedules, execution position and per-run seeds are retained. Mapping/loop-closing threads remain nondeterministic.",
+        "- Checkpoint, ONNX and executable SHA-256 values are pinned by `results/repetition_hash_lock.json` and checked before and after each native process. No retraining or recompilation was used.",
+        "- Cohorts are separated by experiment, condition, split, source variant, checkpoint, executable and protocol hashes. Full and held-out results never share an aggregate. Hashes below identify cohorts; CSV/JSON files contain complete identities and member run IDs.",
+        "- Medians, sample standard deviation (std), interquartile range (iqr), median absolute deviation (mad) and range describe variation **between runs**, not between frames. Latency metrics summarize per-run TrackRGBD statistics.",
+        "- Paired deltas are MoE minus baseline (negative is lower error/latency). The 95% percentile bootstrap interval resamples entire matched run pairs 20,000 times with seed 2026 and estimates the median paired delta. One available pair has no uncertainty interval.",
+        "- Six pairs are a small sample. These are descriptive, unadjusted intervals across several metrics/conditions, not proof of statistical significance or real-weather robustness. Shared-container latency is not isolated hardware performance.",
+        "- Failed, interrupted and unavailable measurements remain in raw tables and attempt/exclusion counts. They are not replaced with zero or included as successful measurements. No best-run selection is performed.",
+        "", "### Repeated-run medians and variation", "",
+        as_markdown_table([r for r in aggregates if r["is_repeated_run"]], [
+            "experiment_id", "condition", "split", "mode", "source_variant", "checkpoint_sha256",
+            "evaluation_scope", "metric", "attempts", "available_runs", "unavailable_runs",
+            "median", "std", "iqr", "mad", "min", "max",
+        ]),
+        "", "### Paired uncertainty", "",
+        as_markdown_table(pairs, [
+            "experiment_id", "condition", "split", "checkpoint_sha256", "evaluation_scope",
+            "metric", "available_pairs", "excluded_pairs", "delta_median", "delta_std",
+            "ci95_low", "ci95_high", "uncertainty_status",
+        ]),
+        "",
+    ])
     sections = [
         "# Test results — weather-adaptive ORB-SLAM2",
         "",
@@ -350,19 +385,19 @@ def write_report(config, output, rows, destination):
     sections.append("")
     if rows:
         sections.append(as_markdown_table(rows, [
-            "mode", "condition", "split", "status", "ate_rmse_m", "rpe_translation_rmse_m_1s",
+            "run_id", "mode", "condition", "split", "evaluation_scope", "status", "ate_rmse_m", "rpe_translation_rmse_m_1s",
             "rpe_rotation_rmse_deg_1s", "tracked_frames_percent", "trajectory_coverage_percent",
         ]))
         sections.extend(["", "### Tracking, recovery and feature counts", "",
                          "Map-point match counts are not geometric inlier counts; unavailable inlier flags are not invented.", ""])
         sections.append(as_markdown_table(rows, [
-            "mode", "condition", "split", "tracking_loss_events", "successful_relocalizations",
+            "run_id", "mode", "condition", "split", "tracking_loss_events", "successful_relocalizations",
             "keypoints_mean", "tracked_map_points_mean",
         ]))
         sections.extend(["", "### End-to-end tracking latency and memory", "",
                          "Times are milliseconds; peak RAM is MiB. These are TrackRGBD measurements, not standalone neural timings. Wall FPS includes pacing, I/O and shutdown.", ""])
         sections.append(as_markdown_table(rows, [
-            "mode", "condition", "split", "tracking_mean_ms", "tracking_median_ms",
+            "run_id", "mode", "condition", "split", "tracking_mean_ms", "tracking_median_ms",
             "tracking_p90_ms", "tracking_p95_ms", "tracking_p99_ms", "tracking_max_ms",
             "tracking_fps", "wall_fps", "peak_rss_mib",
         ]))
@@ -370,14 +405,14 @@ def write_report(config, output, rows, destination):
         sections.extend(["", "### Measured MoE stages and paired baseline differences", "",
                          "The tracking-time difference includes changes in downstream work and asynchronous scheduling; it is not identical to pure neural inference cost. Positive ATE reduction means lower error than the matching baseline; negative values mean worse error. Single-run differences are not statistical significance.", ""])
         sections.append(as_markdown_table(moe_rows, [
-            "condition", "split", "encoder_mean_ms", "router_mean_ms",
+            "run_id", "condition", "split", "encoder_mean_ms", "router_mean_ms",
             "expert_0_mean_ms", "expert_1_mean_ms", "total_moe_mean_ms",
             "orb_extraction_mean_ms", "moe_overhead_mean_tracking_ms", "ate_reduction_vs_baseline_percent",
         ]))
         sections.extend(["", "### Actual expert selection", "",
                          "Expert-time columns above refer to selected rank 0/1, not fixed expert IDs. This table counts unordered selected pairs; mean sparse fusion weights are zero for experts not selected on a frame. Selection diversity alone does not establish expert specialization.", ""])
         sections.append(as_markdown_table(moe_rows, [
-            "condition", "split", "routing_unique_pairs", "routing_dominant_pair",
+            "run_id", "condition", "split", "routing_unique_pairs", "routing_dominant_pair",
             "routing_dominant_pair_percent", "expert_0_mean_weight", "expert_1_mean_weight",
             "expert_2_mean_weight", "expert_3_mean_weight", "expert_4_mean_weight",
         ]))
@@ -388,7 +423,7 @@ def write_report(config, output, rows, destination):
             "",
             "**No successfully evaluated ORB-SLAM2 trajectory is available. There is no measured evidence yet that the MoE improves tracking accuracy, robustness or end-to-end SLAM latency.**",
         ])
-    errors = [f"- `{row['mode']} / {row['condition']}`: {row.get('error', row.get('trajectory_error', 'unknown failure'))}"
+    errors = [f"- `{row['run_id']}` ({row.get('status')}): {row.get('error') or row.get('trajectory_error') or 'not completed; inspect retained metadata/logs'}"
               for row in rows if row.get("status") != "completed"]
     sections.extend(["", "## Failures, incomplete work and limitations", ""])
     evidence_root = Path("../generated-artifacts/logs")
@@ -406,6 +441,10 @@ def write_report(config, output, rows, destination):
     if tests_log.is_file():
         sections.extend(["### Research-invariant test evidence", "", "```text",
                          *tests_log.read_text(errors="replace").splitlines()[-5:], "```", ""])
+    repeated_tests_log = evidence_root / "repetition_regression_tests.log"
+    if repeated_tests_log.is_file():
+        sections.extend(["### Repetition and aggregation regression evidence", "", "```text",
+                         *repeated_tests_log.read_text(errors="replace").splitlines()[-5:], "```", ""])
     sections.extend(errors or ["- See native build and experiment metadata for current verification status."])
     sections.extend([
         "- Original upstream CMake requests OpenCV 2/3; the default Replit native package is OpenCV 4. A minimal OpenCV 3.4.20 dependency build succeeded. The expanded legacy-module rebuild was stopped once the direct compiler diagnostic established an unrelated upstream allocator type error.",
@@ -419,9 +458,15 @@ def write_report(config, output, rows, destination):
         "",
         "## Retained evidence",
         "",
-        "- `results/summary.csv`: latest recorded run per mode, condition and split; unavailable metrics stay empty.",
+        "- `results/summary.csv` and `results/all_runs.json`: every recorded attempt, including original single runs; unavailable metrics stay empty/null.",
+        "- `results/repeated_summary.csv`: identity-separated run medians and variation, with availability counts.",
+        "- `results/paired_summary.csv` and `results/paired_summary.json`: paired deltas, uncertainty, identities, included run IDs and exclusions.",
+        "- `results/single_run_summary.csv` and `results/single_run_report.md`: unchanged pre-repetition measurements and report.",
+        "- `results/schedule_*.json`, `results/repetition_hash_lock.json`: complete planned order/seeds and fixed artifact hashes.",
+        "- `results/repetition_validation.json`: native seed/order/frame/hash and original-measurement preservation audit.",
         "- `results/run_metadata/`, `results/raw_runs/`: every run attempt and original command/output.",
         "- `results/frame_logs/`, `results/trajectories/`, `results/plots/`: generated only from actual executions.",
+        "- `../generated-artifacts/repeated_plots/`: cohort-separated run-median comparisons and optional per-run figures.",
         "- `models/training_history.json`, `models/training_config.yaml`, `models/onnx_manifest.json`: training/export provenance.",
         "- `upstream_manifest.json`, `results/integration.patch`: original-source integrity and explicit integration changes.",
         "- `../generated-artifacts/logs/`: dependency compilation, dataset preparation, training and native inference logs.",
@@ -434,28 +479,20 @@ def write_report(config, output, rows, destination):
     (output / "report.md").write_text(report)
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--config", type=Path, default=Path("configs/experiment.yaml"))
-    parser.add_argument("--test-results", type=Path, default=Path("../test_results.md"))
-    args = parser.parse_args()
-    config = yaml.safe_load(args.config.read_text())
-    output = Path(config["benchmark"]["output_root"])
-    plots = output / "plots"
-    plots.mkdir(parents=True, exist_ok=True)
-    latest = {}
-    for metadata in sorted((output / "run_metadata").glob("*.json")):
-        record = json.loads(metadata.read_text())
-        latest[(record["mode"], record["condition"], record["split"])] = record
-    rows = []
-    for record in latest.values():
-        row = {key: record.get(key) for key in ("run_id", "mode", "condition", "split", "source_variant", "actual_cpp_execution", "status", "error")}
-        frame_log = Path(record["frame_log"])
+def evaluate_record(record, config, plots=None):
+    row = {key: record.get(key) for key in (
+        "run_id", "mode", "condition", "split", "source_variant",
+        "actual_cpp_execution", "status", "error",
+    )}
+    row.update(run_identity(record))
+    try:
+        frame_log = Path(record.get("frame_log", "/unavailable"))
         if frame_log.is_file():
             log = pd.read_csv(frame_log)
             if len(log):
                 row.update(latency_statistics(log["tracking_ms"]))
-                row["tracking_fps"] = 1000 / row["tracking_mean_ms"] if row["tracking_mean_ms"] > 0 else None
+                mean_ms = row.get("tracking_mean_ms")
+                row["tracking_fps"] = 1000 / mean_ms if mean_ms is not None and mean_ms > 0 else None
                 row["tracked_frames_percent"] = 100 * float((log["pose_valid"] == 1).mean())
                 previous = log["tracking_state"].shift(1)
                 row["tracking_loss_events"] = int(((previous == 2) & (log["tracking_state"] == 3)).sum())
@@ -474,7 +511,12 @@ def main():
                 for stage in ("encoder_ms", "router_ms", "expert_0_ms", "expert_1_ms", "total_moe_ms", "orb_extraction_ms"):
                     if stage in log and log[stage].notna().any():
                         row.update(latency_statistics(log[stage], stage.removesuffix("_ms")))
-                plot_frame_series(log, record["run_id"], plots)
+                if plots is not None:
+                    plot_frame_series(log, record["run_id"], plots)
+    except Exception as error:
+        # One truncated/malformed log must not erase other runs or imply zero latency.
+        row["frame_log_evaluation_error"] = f"{type(error).__name__}: {error}"
+    try:
         execution = record.get("execution", {})
         if "frame_count" in execution:
             row["frames_processed"] = execution["frame_count"]
@@ -489,7 +531,7 @@ def main():
                 config["dataset"]["association_max_delta"],
             )
             row.update(trajectory_result)
-            if trajectories:
+            if trajectories and plots is not None:
                 figure, axis = plt.subplots(figsize=(6, 6))
                 for color, name, trajectory in zip(COLORS, ("ground truth", "estimate"), trajectories):
                     axis.plot(trajectory.positions_xyz[:, 0], trajectory.positions_xyz[:, 2], color=color, label=name)
@@ -499,14 +541,27 @@ def main():
                 figure.tight_layout()
                 figure.savefig(plots / f"{record['run_id']}_trajectory.png", dpi=150)
                 plt.close(figure)
-        rows.append(row)
-    baseline = {(row["condition"], row["split"]): row for row in rows if row["mode"] == "baseline"}
-    for row in rows:
-        reference = baseline.get((row["condition"], row["split"]))
-        if row["mode"] == "moe" and reference and row.get("tracking_mean_ms") is not None and reference.get("tracking_mean_ms") is not None:
-            row["moe_overhead_mean_tracking_ms"] = row["tracking_mean_ms"] - reference["tracking_mean_ms"]
-        if row["mode"] == "moe" and reference and row.get("ate_rmse_m") is not None and reference.get("ate_rmse_m", 0) > 0:
-            row["ate_reduction_vs_baseline_percent"] = 100 * (reference["ate_rmse_m"] - row["ate_rmse_m"]) / reference["ate_rmse_m"]
+    except Exception as error:
+        row["trajectory_status"] = "unavailable"
+        row["trajectory_error"] = f"{type(error).__name__}: {error}"
+    return row
+
+
+def save_statistics(output, rows):
+    """Write both machine-readable raw measurements and identity-separated statistics."""
+    add_paired_differences(rows)
+    # JSON null, never non-standard NaN, for unavailable measured values.
+    clean = json.loads(json.dumps(rows, default=lambda value: value.item()))
+    for row in clean:
+        for key, value in row.items():
+            if isinstance(value, float) and not np.isfinite(value):
+                row[key] = None
+    (output / "all_runs.json").write_text(json.dumps(clean, indent=2, allow_nan=False) + "\n")
+    aggregate = aggregate_runs(clean)
+    paired = paired_uncertainty(clean)
+    pd.DataFrame(aggregate).to_csv(output / "repeated_summary.csv", index=False)
+    pd.DataFrame(paired).to_csv(output / "paired_summary.csv", index=False)
+    (output / "paired_summary.json").write_text(json.dumps(paired, indent=2, allow_nan=False) + "\n")
     summary = pd.DataFrame(rows)
     if summary.empty:
         summary = pd.DataFrame(columns=["mode", "condition", "split", "status", "ate_rmse_m", "tracking_mean_ms"])
@@ -522,6 +577,24 @@ def main():
         if column not in summary:
             summary[column] = np.nan
     summary.to_csv(output / "summary.csv", index=False)
+    return summary
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--config", type=Path, default=Path("configs/experiment.yaml"))
+    parser.add_argument("--test-results", type=Path, default=Path("../test_results.md"))
+    parser.add_argument("--all-plots", action="store_true", help="Also plot every repeated run's frame/trajectory series")
+    args = parser.parse_args()
+    config = yaml.safe_load(args.config.read_text())
+    output = Path(config["benchmark"]["output_root"])
+    plots = Path("../generated-artifacts/repeated_plots")
+    plots.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for metadata in sorted((output / "run_metadata").glob("*.json")):
+        record = json.loads(metadata.read_text())
+        rows.append(evaluate_record(record, config, plots if args.all_plots or not record.get("experiment_id") else None))
+    summary = save_statistics(output, rows)
     plot_training(Path("models/training_history.json"), plots)
     comparison_plots(summary, plots)
     write_report(config, output, rows, args.test_results)

@@ -10,3 +10,6 @@
 
 # No need to store the pnpm store twice.
 .local
+
+# Generated research builds, logs and repeated-run figures.
+/generated-artifacts/

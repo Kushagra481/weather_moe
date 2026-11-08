@@ -1,0 +1,888 @@
+{
+  "experiment_id": "20261108T060525035370Z",
+  "schedule_seed": 2026,
+  "repetitions": 6,
+  "frozen_artifacts": {
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "onnx_hashes": {
+      "models/encoder.onnx": "0917c2e67b184fda50f74af401ffddc2df73ce46ce5af38a33fa895b4e0522db",
+      "models/encoder_router.onnx": "331baba66223bcb421bb1e001ae0eb7b73cf80fe102dfc603e0089c11915f585",
+      "models/expert_0.onnx": "25c97e8f01f316fcda75485634d70849dddfa38a3db31c2bade1ea386a752687",
+      "models/expert_1.onnx": "1b111c737926bd0e9753519faf1c7a19ce910548b7a2e9fc23fb5e301dde698d",
+      "models/expert_2.onnx": "83e8be8cfe848481c7824dfa9f8b9f30d23d381cacb275aca88af5b15ce1a9fb",
+      "models/expert_3.onnx": "ff7c32d631c6059f667f6b5d9d954299b0a72e08e2219e2f8775f6f66cc429b7",
+      "models/expert_4.onnx": "ae2356719b85dea21605499be64eb47a1b73d21581befa2dbf4e21cc22c99b63",
+      "models/router.onnx": "6763ca00589e74ee85ad71d752fa3cf51707e81b1b87fe6004a0963eb7c4fe6c"
+    },
+    "binary_hashes": {
+      "baseline": "bc5398810113a3a9be265189ceffe442cd58ee83bcd24f432f9656c800919f27",
+      "moe": "c4cd4f7335943d6521ab09d59b937edaa41d6c7f999a4233a85a9b309b1eda22"
+    }
+  },
+  "schedule": [
+    {
+      "condition": "low_light",
+      "mode": "moe",
+      "repetition": 1,
+      "run_seed": 2026,
+      "mode_order": [
+        "moe",
+        "baseline"
+      ],
+      "position_in_pair": 1,
+      "execution_index": 1
+    },
+    {
+      "condition": "low_light",
+      "mode": "baseline",
+      "repetition": 1,
+      "run_seed": 2026,
+      "mode_order": [
+        "moe",
+        "baseline"
+      ],
+      "position_in_pair": 2,
+      "execution_index": 2
+    },
+    {
+      "condition": "rain_low_light",
+      "mode": "baseline",
+      "repetition": 1,
+      "run_seed": 2026,
+      "mode_order": [
+        "baseline",
+        "moe"
+      ],
+      "position_in_pair": 1,
+      "execution_index": 3
+    },
+    {
+      "condition": "rain_low_light",
+      "mode": "moe",
+      "repetition": 1,
+      "run_seed": 2026,
+      "mode_order": [
+        "baseline",
+        "moe"
+      ],
+      "position_in_pair": 2,
+      "execution_index": 4
+    },
+    {
+      "condition": "clean",
+      "mode": "moe",
+      "repetition": 1,
+      "run_seed": 2026,
+      "mode_order": [
+        "moe",
+        "baseline"
+      ],
+      "position_in_pair": 1,
+      "execution_index": 5
+    },
+    {
+      "condition": "clean",
+      "mode": "baseline",
+      "repetition": 1,
+      "run_seed": 2026,
+      "mode_order": [
+        "moe",
+        "baseline"
+      ],
+      "position_in_pair": 2,
+      "execution_index": 6
+    },
+    {
+      "condition": "fog",
+      "mode": "moe",
+      "repetition": 1,
+      "run_seed": 2026,
+      "mode_order": [
+        "moe",
+        "baseline"
+      ],
+      "position_in_pair": 1,
+      "execution_index": 7
+    },
+    {
+      "condition": "fog",
+      "mode": "baseline",
+      "repetition": 1,
+      "run_seed": 2026,
+      "mode_order": [
+        "moe",
+        "baseline"
+      ],
+      "position_in_pair": 2,
+      "execution_index": 8
+    },
+    {
+      "condition": "motion_blur",
+      "mode": "baseline",
+      "repetition": 1,
+      "run_seed": 2026,
+      "mode_order": [
+        "baseline",
+        "moe"
+      ],
+      "position_in_pair": 1,
+      "execution_index": 9
+    },
+    {
+      "condition": "motion_blur",
+      "mode": "moe",
+      "repetition": 1,
+      "run_seed": 2026,
+      "mode_order": [
+        "baseline",
+        "moe"
+      ],
+      "position_in_pair": 2,
+      "execution_index": 10
+    },
+    {
+      "condition": "rain",
+      "mode": "baseline",
+      "repetition": 1,
+      "run_seed": 2026,
+      "mode_order": [
+        "baseline",
+        "moe"
+      ],
+      "position_in_pair": 1,
+      "execution_index": 11
+    },
+    {
+      "condition": "rain",
+      "mode": "moe",
+      "repetition": 1,
+      "run_seed": 2026,
+      "mode_order": [
+        "baseline",
+        "moe"
+      ],
+      "position_in_pair": 2,
+      "execution_index": 12
+    },
+    {
+      "condition": "rain_low_light",
+      "mode": "moe",
+      "repetition": 2,
+      "run_seed": 2027,
+      "mode_order": [
+        "moe",
+        "baseline"
+      ],
+      "position_in_pair": 1,
+      "execution_index": 13
+    },
+    {
+      "condition": "rain_low_light",
+      "mode": "baseline",
+      "repetition": 2,
+      "run_seed": 2027,
+      "mode_order": [
+        "moe",
+        "baseline"
+      ],
+      "position_in_pair": 2,
+      "execution_index": 14
+    },
+    {
+      "condition": "rain",
+      "mode": "moe",
+      "repetition": 2,
+      "run_seed": 2027,
+      "mode_order": [
+        "moe",
+        "baseline"
+      ],
+      "position_in_pair": 1,
+      "execution_index": 15
+    },
+    {
+      "condition": "rain",
+      "mode": "baseline",
+      "repetition": 2,
+      "run_seed": 2027,
+      "mode_order": [
+        "moe",
+        "baseline"
+      ],
+      "position_in_pair": 2,
+      "execution_index": 16
+    },
+    {
+      "condition": "clean",
+      "mode": "moe",
+      "repetition": 2,
+      "run_seed": 2027,
+      "mode_order": [
+        "moe",
+        "baseline"
+      ],
+      "position_in_pair": 1,
+      "execution_index": 17
+    },
+    {
+      "condition": "clean",
+      "mode": "baseline",
+      "repetition": 2,
+      "run_seed": 2027,
+      "mode_order": [
+        "moe",
+        "baseline"
+      ],
+      "position_in_pair": 2,
+      "execution_index": 18
+    },
+    {
+      "condition": "motion_blur",
+      "mode": "baseline",
+      "repetition": 2,
+      "run_seed": 2027,
+      "mode_order": [
+        "baseline",
+        "moe"
+      ],
+      "position_in_pair": 1,
+      "execution_index": 19
+    },
+    {
+      "condition": "motion_blur",
+      "mode": "moe",
+      "repetition": 2,
+      "run_seed": 2027,
+      "mode_order": [
+        "baseline",
+        "moe"
+      ],
+      "position_in_pair": 2,
+      "execution_index": 20
+    },
+    {
+      "condition": "low_light",
+      "mode": "moe",
+      "repetition": 2,
+      "run_seed": 2027,
+      "mode_order": [
+        "moe",
+        "baseline"
+      ],
+      "position_in_pair": 1,
+      "execution_index": 21
+    },
+    {
+      "condition": "low_light",
+      "mode": "baseline",
+      "repetition": 2,
+      "run_seed": 2027,
+      "mode_order": [
+        "moe",
+        "baseline"
+      ],
+      "position_in_pair": 2,
+      "execution_index": 22
+    },
+    {
+      "condition": "fog",
+      "mode": "moe",
+      "repetition": 2,
+      "run_seed": 2027,
+      "mode_order": [
+        "moe",
+        "baseline"
+      ],
+      "position_in_pair": 1,
+      "execution_index": 23
+    },
+    {
+      "condition": "fog",
+      "mode": "baseline",
+      "repetition": 2,
+      "run_seed": 2027,
+      "mode_order": [
+        "moe",
+        "baseline"
+      ],
+      "position_in_pair": 2,
+      "execution_index": 24
+    },
+    {
+      "condition": "fog",
+      "mode": "baseline",
+      "repetition": 3,
+      "run_seed": 2028,
+      "mode_order": [
+        "baseline",
+        "moe"
+      ],
+      "position_in_pair": 1,
+      "execution_index": 25
+    },
+    {
+      "condition": "fog",
+      "mode": "moe",
+      "repetition": 3,
+      "run_seed": 2028,
+      "mode_order": [
+        "baseline",
+        "moe"
+      ],
+      "position_in_pair": 2,
+      "execution_index": 26
+    },
+    {
+      "condition": "rain",
+      "mode": "moe",
+      "repetition": 3,
+      "run_seed": 2028,
+      "mode_order": [
+        "moe",
+        "baseline"
+      ],
+      "position_in_pair": 1,
+      "execution_index": 27
+    },
+    {
+      "condition": "rain",
+      "mode": "baseline",
+      "repetition": 3,
+      "run_seed": 2028,
+      "mode_order": [
+        "moe",
+        "baseline"
+      ],
+      "position_in_pair": 2,
+      "execution_index": 28
+    },
+    {
+      "condition": "clean",
+      "mode": "moe",
+      "repetition": 3,
+      "run_seed": 2028,
+      "mode_order": [
+        "moe",
+        "baseline"
+      ],
+      "position_in_pair": 1,
+      "execution_index": 29
+    },
+    {
+      "condition": "clean",
+      "mode": "baseline",
+      "repetition": 3,
+      "run_seed": 2028,
+      "mode_order": [
+        "moe",
+        "baseline"
+      ],
+      "position_in_pair": 2,
+      "execution_index": 30
+    },
+    {
+      "condition": "low_light",
+      "mode": "baseline",
+      "repetition": 3,
+      "run_seed": 2028,
+      "mode_order": [
+        "baseline",
+        "moe"
+      ],
+      "position_in_pair": 1,
+      "execution_index": 31
+    },
+    {
+      "condition": "low_light",
+      "mode": "moe",
+      "repetition": 3,
+      "run_seed": 2028,
+      "mode_order": [
+        "baseline",
+        "moe"
+      ],
+      "position_in_pair": 2,
+      "execution_index": 32
+    },
+    {
+      "condition": "rain_low_light",
+      "mode": "moe",
+      "repetition": 3,
+      "run_seed": 2028,
+      "mode_order": [
+        "moe",
+        "baseline"
+      ],
+      "position_in_pair": 1,
+      "execution_index": 33
+    },
+    {
+      "condition": "rain_low_light",
+      "mode": "baseline",
+      "repetition": 3,
+      "run_seed": 2028,
+      "mode_order": [
+        "moe",
+        "baseline"
+      ],
+      "position_in_pair": 2,
+      "execution_index": 34
+    },
+    {
+      "condition": "motion_blur",
+      "mode": "moe",
+      "repetition": 3,
+      "run_seed": 2028,
+      "mode_order": [
+        "moe",
+        "baseline"
+      ],
+      "position_in_pair": 1,
+      "execution_index": 35
+    },
+    {
+      "condition": "motion_blur",
+      "mode": "baseline",
+      "repetition": 3,
+      "run_seed": 2028,
+      "mode_order": [
+        "moe",
+        "baseline"
+      ],
+      "position_in_pair": 2,
+      "execution_index": 36
+    },
+    {
+      "condition": "clean",
+      "mode": "baseline",
+      "repetition": 4,
+      "run_seed": 2029,
+      "mode_order": [
+        "baseline",
+        "moe"
+      ],
+      "position_in_pair": 1,
+      "execution_index": 37
+    },
+    {
+      "condition": "clean",
+      "mode": "moe",
+      "repetition": 4,
+      "run_seed": 2029,
+      "mode_order": [
+        "baseline",
+        "moe"
+      ],
+      "position_in_pair": 2,
+      "execution_index": 38
+    },
+    {
+      "condition": "fog",
+      "mode": "moe",
+      "repetition": 4,
+      "run_seed": 2029,
+      "mode_order": [
+        "moe",
+        "baseline"
+      ],
+      "position_in_pair": 1,
+      "execution_index": 39
+    },
+    {
+      "condition": "fog",
+      "mode": "baseline",
+      "repetition": 4,
+      "run_seed": 2029,
+      "mode_order": [
+        "moe",
+        "baseline"
+      ],
+      "position_in_pair": 2,
+      "execution_index": 40
+    },
+    {
+      "condition": "rain",
+      "mode": "baseline",
+      "repetition": 4,
+      "run_seed": 2029,
+      "mode_order": [
+        "baseline",
+        "moe"
+      ],
+      "position_in_pair": 1,
+      "execution_index": 41
+    },
+    {
+      "condition": "rain",
+      "mode": "moe",
+      "repetition": 4,
+      "run_seed": 2029,
+      "mode_order": [
+        "baseline",
+        "moe"
+      ],
+      "position_in_pair": 2,
+      "execution_index": 42
+    },
+    {
+      "condition": "low_light",
+      "mode": "moe",
+      "repetition": 4,
+      "run_seed": 2029,
+      "mode_order": [
+        "moe",
+        "baseline"
+      ],
+      "position_in_pair": 1,
+      "execution_index": 43
+    },
+    {
+      "condition": "low_light",
+      "mode": "baseline",
+      "repetition": 4,
+      "run_seed": 2029,
+      "mode_order": [
+        "moe",
+        "baseline"
+      ],
+      "position_in_pair": 2,
+      "execution_index": 44
+    },
+    {
+      "condition": "rain_low_light",
+      "mode": "baseline",
+      "repetition": 4,
+      "run_seed": 2029,
+      "mode_order": [
+        "baseline",
+        "moe"
+      ],
+      "position_in_pair": 1,
+      "execution_index": 45
+    },
+    {
+      "condition": "rain_low_light",
+      "mode": "moe",
+      "repetition": 4,
+      "run_seed": 2029,
+      "mode_order": [
+        "baseline",
+        "moe"
+      ],
+      "position_in_pair": 2,
+      "execution_index": 46
+    },
+    {
+      "condition": "motion_blur",
+      "mode": "moe",
+      "repetition": 4,
+      "run_seed": 2029,
+      "mode_order": [
+        "moe",
+        "baseline"
+      ],
+      "position_in_pair": 1,
+      "execution_index": 47
+    },
+    {
+      "condition": "motion_blur",
+      "mode": "baseline",
+      "repetition": 4,
+      "run_seed": 2029,
+      "mode_order": [
+        "moe",
+        "baseline"
+      ],
+      "position_in_pair": 2,
+      "execution_index": 48
+    },
+    {
+      "condition": "rain",
+      "mode": "baseline",
+      "repetition": 5,
+      "run_seed": 2030,
+      "mode_order": [
+        "baseline",
+        "moe"
+      ],
+      "position_in_pair": 1,
+      "execution_index": 49
+    },
+    {
+      "condition": "rain",
+      "mode": "moe",
+      "repetition": 5,
+      "run_seed": 2030,
+      "mode_order": [
+        "baseline",
+        "moe"
+      ],
+      "position_in_pair": 2,
+      "execution_index": 50
+    },
+    {
+      "condition": "clean",
+      "mode": "baseline",
+      "repetition": 5,
+      "run_seed": 2030,
+      "mode_order": [
+        "baseline",
+        "moe"
+      ],
+      "position_in_pair": 1,
+      "execution_index": 51
+    },
+    {
+      "condition": "clean",
+      "mode": "moe",
+      "repetition": 5,
+      "run_seed": 2030,
+      "mode_order": [
+        "baseline",
+        "moe"
+      ],
+      "position_in_pair": 2,
+      "execution_index": 52
+    },
+    {
+      "condition": "fog",
+      "mode": "baseline",
+      "repetition": 5,
+      "run_seed": 2030,
+      "mode_order": [
+        "baseline",
+        "moe"
+      ],
+      "position_in_pair": 1,
+      "execution_index": 53
+    },
+    {
+      "condition": "fog",
+      "mode": "moe",
+      "repetition": 5,
+      "run_seed": 2030,
+      "mode_order": [
+        "baseline",
+        "moe"
+      ],
+      "position_in_pair": 2,
+      "execution_index": 54
+    },
+    {
+      "condition": "rain_low_light",
+      "mode": "moe",
+      "repetition": 5,
+      "run_seed": 2030,
+      "mode_order": [
+        "moe",
+        "baseline"
+      ],
+      "position_in_pair": 1,
+      "execution_index": 55
+    },
+    {
+      "condition": "rain_low_light",
+      "mode": "baseline",
+      "repetition": 5,
+      "run_seed": 2030,
+      "mode_order": [
+        "moe",
+        "baseline"
+      ],
+      "position_in_pair": 2,
+      "execution_index": 56
+    },
+    {
+      "condition": "motion_blur",
+      "mode": "moe",
+      "repetition": 5,
+      "run_seed": 2030,
+      "mode_order": [
+        "moe",
+        "baseline"
+      ],
+      "position_in_pair": 1,
+      "execution_index": 57
+    },
+    {
+      "condition": "motion_blur",
+      "mode": "baseline",
+      "repetition": 5,
+      "run_seed": 2030,
+      "mode_order": [
+        "moe",
+        "baseline"
+      ],
+      "position_in_pair": 2,
+      "execution_index": 58
+    },
+    {
+      "condition": "low_light",
+      "mode": "baseline",
+      "repetition": 5,
+      "run_seed": 2030,
+      "mode_order": [
+        "baseline",
+        "moe"
+      ],
+      "position_in_pair": 1,
+      "execution_index": 59
+    },
+    {
+      "condition": "low_light",
+      "mode": "moe",
+      "repetition": 5,
+      "run_seed": 2030,
+      "mode_order": [
+        "baseline",
+        "moe"
+      ],
+      "position_in_pair": 2,
+      "execution_index": 60
+    },
+    {
+      "condition": "low_light",
+      "mode": "baseline",
+      "repetition": 6,
+      "run_seed": 2031,
+      "mode_order": [
+        "baseline",
+        "moe"
+      ],
+      "position_in_pair": 1,
+      "execution_index": 61
+    },
+    {
+      "condition": "low_light",
+      "mode": "moe",
+      "repetition": 6,
+      "run_seed": 2031,
+      "mode_order": [
+        "baseline",
+        "moe"
+      ],
+      "position_in_pair": 2,
+      "execution_index": 62
+    },
+    {
+      "condition": "fog",
+      "mode": "baseline",
+      "repetition": 6,
+      "run_seed": 2031,
+      "mode_order": [
+        "baseline",
+        "moe"
+      ],
+      "position_in_pair": 1,
+      "execution_index": 63
+    },
+    {
+      "condition": "fog",
+      "mode": "moe",
+      "repetition": 6,
+      "run_seed": 2031,
+      "mode_order": [
+        "baseline",
+        "moe"
+      ],
+      "position_in_pair": 2,
+      "execution_index": 64
+    },
+    {
+      "condition": "clean",
+      "mode": "baseline",
+      "repetition": 6,
+      "run_seed": 2031,
+      "mode_order": [
+        "baseline",
+        "moe"
+      ],
+      "position_in_pair": 1,
+      "execution_index": 65
+    },
+    {
+      "condition": "clean",
+      "mode": "moe",
+      "repetition": 6,
+      "run_seed": 2031,
+      "mode_order": [
+        "baseline",
+        "moe"
+      ],
+      "position_in_pair": 2,
+      "execution_index": 66
+    },
+    {
+      "condition": "rain_low_light",
+      "mode": "baseline",
+      "repetition": 6,
+      "run_seed": 2031,
+      "mode_order": [
+        "baseline",
+        "moe"
+      ],
+      "position_in_pair": 1,
+      "execution_index": 67
+    },
+    {
+      "condition": "rain_low_light",
+      "mode": "moe",
+      "repetition": 6,
+      "run_seed": 2031,
+      "mode_order": [
+        "baseline",
+        "moe"
+      ],
+      "position_in_pair": 2,
+      "execution_index": 68
+    },
+    {
+      "condition": "rain",
+      "mode": "moe",
+      "repetition": 6,
+      "run_seed": 2031,
+      "mode_order": [
+        "moe",
+        "baseline"
+      ],
+      "position_in_pair": 1,
+      "execution_index": 69
+    },
+    {
+      "condition": "rain",
+      "mode": "baseline",
+      "repetition": 6,
+      "run_seed": 2031,
+      "mode_order": [
+        "moe",
+        "baseline"
+      ],
+      "position_in_pair": 2,
+      "execution_index": 70
+    },
+    {
+      "condition": "motion_blur",
+      "mode": "baseline",
+      "repetition": 6,
+      "run_seed": 2031,
+      "mode_order": [
+        "baseline",
+        "moe"
+      ],
+      "position_in_pair": 1,
+      "execution_index": 71
+    },
+    {
+      "condition": "motion_blur",
+      "mode": "moe",
+      "repetition": 6,
+      "run_seed": 2031,
+      "mode_order": [
+        "baseline",
+        "moe"
+      ],
+      "position_in_pair": 2,
+      "execution_index": 72
+    }
+  ]
+}

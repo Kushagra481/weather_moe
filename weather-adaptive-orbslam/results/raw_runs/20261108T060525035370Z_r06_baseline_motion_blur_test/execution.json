@@ -1,0 +1,11 @@
+{
+  "random_seed": 2031,
+  "frame_count": 119,
+  "tracked_frames": 119,
+  "initialization_seconds": 3.43789,
+  "sequence_wall_seconds_including_shutdown": 4.29943,
+  "peak_rss_kib": 709108,
+  "realtime_replay": true,
+  "compiler": "16.2.0",
+  "native_opencv": "3.4.20"
+}

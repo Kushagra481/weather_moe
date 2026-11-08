@@ -1,8 +1,8 @@
 data/
-results/frame_logs/*
-results/trajectories/*
+# Retain small numerical run evidence and provenance; only figures are generated-only.
 results/plots/*
-results/run_metadata/
+# The system Git ignore excludes *.log; native stdout/stderr is research evidence.
+!results/raw_runs/**/stdout_stderr.log
 ORB_SLAM2/build/
 ORB_SLAM2/lib/
 ORB_SLAM2/Examples/RGB-D/rgbd_tum

@@ -1,0 +1,9 @@
+{
+  "purpose": "Standalone repeated-image inference, not SLAM",
+  "iterations": 100,
+  "native_opencv": "4.11.0",
+  "onnxruntime": "1.23.2",
+  "execution_provider": "CPUExecutionProvider",
+  "compiler": "16.2.0",
+  "measurement_context": "This retained validation smoke run was collected while native dependency builds were active. Its resource-contended timings are not an isolated latency benchmark; later native sequence runs are separate measurements."
+}

@@ -1,0 +1,114 @@
+{
+  "run_id": "20261107T234035731856Z_baseline_low_light_test",
+  "mode": "baseline",
+  "condition": "low_light",
+  "split": "test",
+  "environment": {
+    "upstream_commit": "f2e6f51cdc8d067655d90a78c06261378e07e8f3",
+    "python": "3.13.11",
+    "pytorch": "2.15.0+cpu",
+    "python_opencv": "5.0.0",
+    "python_onnxruntime": "1.31.1",
+    "cpp_onnxruntime_sdk": "1.23.2",
+    "compiler": "g++ (GCC) 16.2.0",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz",
+    "cuda_available": false,
+    "gpu": null,
+    "checkpoint_sha256": "81170a8ea6a23793dd954871e8fe5e176d3cace935e63b04cfdabba9e1d2feba",
+    "onnx_hashes": {
+      "models/encoder_router.onnx": "331baba66223bcb421bb1e001ae0eb7b73cf80fe102dfc603e0089c11915f585",
+      "models/encoder.onnx": "0917c2e67b184fda50f74af401ffddc2df73ce46ce5af38a33fa895b4e0522db",
+      "models/router.onnx": "6763ca00589e74ee85ad71d752fa3cf51707e81b1b87fe6004a0963eb7c4fe6c",
+      "models/expert_0.onnx": "25c97e8f01f316fcda75485634d70849dddfa38a3db31c2bade1ea386a752687",
+      "models/expert_1.onnx": "1b111c737926bd0e9753519faf1c7a19ce910548b7a2e9fc23fb5e301dde698d",
+      "models/expert_2.onnx": "83e8be8cfe848481c7824dfa9f8b9f30d23d381cacb275aca88af5b15ce1a9fb",
+      "models/expert_3.onnx": "ff7c32d631c6059f667f6b5d9d954299b0a72e08e2219e2f8775f6f66cc429b7",
+      "models/expert_4.onnx": "ae2356719b85dea21605499be64eb47a1b73d21581befa2dbf4e21cc22c99b63"
+    },
+    "config": {
+      "project": {
+        "seed": 2026,
+        "name": "weather-adaptive-orbslam2"
+      },
+      "dataset": {
+        "root": "data/rgbd_dataset_freiburg1_xyz",
+        "sequence": "rgbd_dataset_freiburg1_xyz",
+        "download_url": "https://cvg.cit.tum.de/rgbd/dataset/freiburg1/rgbd_dataset_freiburg1_xyz.tgz",
+        "association_max_delta": 0.02,
+        "split": {
+          "train_end": 0.7,
+          "validation_end": 0.85
+        }
+      },
+      "augmentation": {
+        "seed": 2026,
+        "fog_alpha": 0.42,
+        "fog_airlight": 210,
+        "rain_streaks": 650,
+        "snow_flakes": 500,
+        "low_light_gamma": 2.0,
+        "gaussian_noise_std": 12.0,
+        "motion_blur_kernel": 9,
+        "conditions": [
+          "clean",
+          "rain",
+          "snow",
+          "fog",
+          "low_light",
+          "motion_blur",
+          "rain_low_light"
+        ]
+      },
+      "model": {
+        "input_width": 320,
+        "input_height": 240,
+        "encoder_channels": 32,
+        "experts": 5,
+        "top_k": 2,
+        "confidence_threshold": 0.05
+      },
+      "training": {
+        "epochs": 10,
+        "batch_size": 8,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "max_frames": 512,
+        "workers": 0,
+        "device": "auto"
+      },
+      "benchmark": {
+        "max_frames": 0,
+        "headless": true,
+        "camera_rgb_flag": 0,
+        "run_conditions": [
+          "clean",
+          "rain",
+          "fog",
+          "low_light",
+          "motion_blur",
+          "rain_low_light"
+        ],
+        "split": "test",
+        "realtime_replay": true,
+        "baseline_executable": "../generated-artifacts/build/baseline/harness/rgbd_benchmark",
+        "moe_executable": "../generated-artifacts/build/moe/harness/rgbd_benchmark",
+        "onnx_execution_provider": "CPUExecutionProvider",
+        "output_root": "results"
+      }
+    },
+    "native_build_configuration": {
+      "baseline": {},
+      "moe": {}
+    }
+  },
+  "status": "blocked",
+  "created_utc": "2026-11-07T23:40:35.827812+00:00",
+  "sequence": "/home/runner/workspace/weather-adaptive-orbslam/data/synthetic/low_light",
+  "groundtruth": "/home/runner/workspace/weather-adaptive-orbslam/data/synthetic/low_light/groundtruth.txt",
+  "run_directory": "/home/runner/workspace/weather-adaptive-orbslam/results/raw_runs/20261107T234035731856Z_baseline_low_light_test",
+  "frame_log": "/home/runner/workspace/weather-adaptive-orbslam/results/frame_logs/20261107T234035731856Z_baseline_low_light_test.csv",
+  "trajectory": "/home/runner/workspace/weather-adaptive-orbslam/results/trajectories/20261107T234035731856Z_baseline_low_light_test.txt",
+  "execution_provider": null,
+  "actual_cpp_execution": false,
+  "error": "FileNotFoundError: Actual C++ binary is unavailable: /home/runner/workspace/generated-artifacts/build/baseline/harness/rgbd_benchmark"
+}

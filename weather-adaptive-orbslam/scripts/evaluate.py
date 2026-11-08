@@ -208,14 +208,41 @@ def write_report(config, output, rows, destination):
     history = json.loads(history_path.read_text()) if history_path.is_file() else []
     manifest_path = Path("models/onnx_manifest.json")
     manifest = json.loads(manifest_path.read_text()) if manifest_path.is_file() else {}
+    references = {(r["condition"], r["split"]): r for r in rows if r["mode"] == "baseline"}
+    paired = [(r, references[(r["condition"], "test")]) for r in rows
+              if r["mode"] == "moe" and r["split"] == "test"
+              and (r["condition"], "test") in references
+              and r.get("ate_rmse_m") is not None
+              and references[(r["condition"], "test")].get("ate_rmse_m") is not None]
+    findings = []
+    if paired:
+        better = sum(m["ate_rmse_m"] < b["ate_rmse_m"] for m, b in paired)
+        worse = sum(m["ate_rmse_m"] > b["ate_rmse_m"] for m, b in paired)
+        findings = [
+            "## Key findings from actual runs", "",
+            f"- Held-out ATE improved in {better}/{len(paired)} paired conditions and worsened in {worse}/{len(paired)}. These are single-run observations, not a consistent weather-robustness improvement.",
+        ]
+        differences = [m["moe_overhead_mean_tracking_ms"] for m, _ in paired if m.get("moe_overhead_mean_tracking_ms") is not None]
+        if differences:
+            findings.append(f"- Paired mean TrackRGBD latency differences (MoE minus baseline): {min(differences):.3f} to {max(differences):.3f} ms.")
+        actual = [r for r in rows if r.get("actual_cpp_execution")]
+        findings.append(f"- {len(actual)} actual native runs; {sum(r.get('frames_processed', 0) for r in actual)} RGB-D frame processings across repeated conditions/modes, not that many unique source frames.")
+        if actual and all(r.get("tracked_frames_percent") == 100 for r in actual):
+            findings.append("- Both versions tracked every frame in these runs. No tracking-coverage improvement is demonstrated by this test.")
+        findings.extend([
+            "- Full-sequence clean MoE results are **in-sample diagnostics**, because part of that sequence was used in training. Only the contiguous held-out rows are generalization tests.",
+            "- The retained checkpoint is a short smoke-validation training run, not a converged production model. No industry-leading or statistically significant result is claimed.", "",
+        ])
     sections = [
         "# Test results — weather-adaptive ORB-SLAM2",
         "",
         "This file contains only observed execution results. Missing SLAM trajectories are not replaced with inferred or simulated results.",
+        "Unless otherwise stated, retained-evidence paths are relative to `weather-adaptive-orbslam/`.",
         "",
+        *findings,
         "## Research benchmark standards",
         "",
-        "There is no universal industry-wide SLAM pass/fail accuracy or FPS threshold. This project specifies the established TUM RGB-D ATE/RPE protocol and the unchanged ORB-SLAM2 core as its intended primary comparator. A comparator that did not compile has no measured accuracy or throughput.",
+        "There is no universal industry-wide SLAM pass/fail accuracy or FPS threshold. This project uses established TUM RGB-D ATE/RPE definitions and the original ORB-SLAM2 algorithms as its comparator. Current native results use explicitly labelled compiler-compatible ports. A comparator that did not execute has no measured accuracy or throughput.",
         "",
         "- ATE: timestamp association within 20 ms, rigid SE(3) alignment, translation errors in metres; **no scale correction** for RGB-D.",
         "- RPE: translation RMSE in metres and rotation RMSE in degrees over 1-second intervals, 10% interval tolerance, overlapping pairs. This is a stated TUM-style fixed-delta protocol, not an interchangeable comparison to papers with different RPE settings.",
@@ -242,8 +269,13 @@ def write_report(config, output, rows, destination):
         f"- Compiler: {host['compiler']}.",
         f"- CUDA available to PyTorch: {host['cuda_available']}; GPU: {host['gpu'] or 'none detected'}.",
         "- Native C++ OpenCV and Pangolin versions must be taken from the build logs, not assumed to match the Python wheel versions.",
+        *[f"- Native {mode} build: OpenCV {info.get('OpenCV_version', 'unavailable')}; Pangolin {info.get('Pangolin_version', 'unavailable')}; Eigen {info.get('Eigen3_version', 'unavailable')}."
+          for mode, info in host.get("native_build_configuration", {}).items() if info],
         "- The benchmark explicitly uses BGR decoding (`Camera.RGB: 0`) in both modes, matching training and image preparation; intrinsics, distortion, depth scaling and ORB settings are otherwise identical.",
         "- Shared CPU/container timings are not isolated hardware measurements and must not be compared directly with other machines' latency.",
+        "- Native experiments use separately labelled compiler-compatible baseline/MoE copies, with the same allocator type correction in both. This is an algorithm-preserving port, not a byte-unmodified upstream executable. Original upstream source remains intact.",
+        "- Review `results/compiler_compatibility_baseline.patch` and `results/compiler_compatibility_moe.patch`. Actual run metadata records the source variant, executable hash, and compatibility manifest.",
+        "- The driver seeds OpenCV and DUtils from the recorded experiment seed. Asynchronous mapping/loop-closing scheduling is not guaranteed bitwise deterministic.",
         "",
         "## Dataset preparation",
         "",
@@ -297,6 +329,7 @@ def write_report(config, output, rows, destination):
                 f"- Actual standalone native runtime: OpenCV {native['native_opencv']}, "
                 f"ONNX Runtime {native['onnxruntime']}, provider {native['execution_provider']}."
             )
+            sections.append("- Measurement context: " + native.get("measurement_context", "No idle-machine isolation was enforced for this validation smoke check."))
         sections.extend([
             "",
             f"Native smoke test: {len(measured)} real C++ ONNX inferences on one actual TUM frame, repeated. This is **not a video-sequence or SLAM benchmark**. Cold start is included in the 'all iterations' row.",
@@ -318,7 +351,35 @@ def write_report(config, output, rows, destination):
     if rows:
         sections.append(as_markdown_table(rows, [
             "mode", "condition", "split", "status", "ate_rmse_m", "rpe_translation_rmse_m_1s",
-            "tracking_mean_ms", "tracking_fps", "tracked_frames_percent",
+            "rpe_rotation_rmse_deg_1s", "tracked_frames_percent", "trajectory_coverage_percent",
+        ]))
+        sections.extend(["", "### Tracking, recovery and feature counts", "",
+                         "Map-point match counts are not geometric inlier counts; unavailable inlier flags are not invented.", ""])
+        sections.append(as_markdown_table(rows, [
+            "mode", "condition", "split", "tracking_loss_events", "successful_relocalizations",
+            "keypoints_mean", "tracked_map_points_mean",
+        ]))
+        sections.extend(["", "### End-to-end tracking latency and memory", "",
+                         "Times are milliseconds; peak RAM is MiB. These are TrackRGBD measurements, not standalone neural timings. Wall FPS includes pacing, I/O and shutdown.", ""])
+        sections.append(as_markdown_table(rows, [
+            "mode", "condition", "split", "tracking_mean_ms", "tracking_median_ms",
+            "tracking_p90_ms", "tracking_p95_ms", "tracking_p99_ms", "tracking_max_ms",
+            "tracking_fps", "wall_fps", "peak_rss_mib",
+        ]))
+        moe_rows = [row for row in rows if row["mode"] == "moe"]
+        sections.extend(["", "### Measured MoE stages and paired baseline differences", "",
+                         "The tracking-time difference includes changes in downstream work and asynchronous scheduling; it is not identical to pure neural inference cost. Positive ATE reduction means lower error than the matching baseline; negative values mean worse error. Single-run differences are not statistical significance.", ""])
+        sections.append(as_markdown_table(moe_rows, [
+            "condition", "split", "encoder_mean_ms", "router_mean_ms",
+            "expert_0_mean_ms", "expert_1_mean_ms", "total_moe_mean_ms",
+            "orb_extraction_mean_ms", "moe_overhead_mean_tracking_ms", "ate_reduction_vs_baseline_percent",
+        ]))
+        sections.extend(["", "### Actual expert selection", "",
+                         "Expert-time columns above refer to selected rank 0/1, not fixed expert IDs. This table counts unordered selected pairs; mean sparse fusion weights are zero for experts not selected on a frame. Selection diversity alone does not establish expert specialization.", ""])
+        sections.append(as_markdown_table(moe_rows, [
+            "condition", "split", "routing_unique_pairs", "routing_dominant_pair",
+            "routing_dominant_pair_percent", "expert_0_mean_weight", "expert_1_mean_weight",
+            "expert_2_mean_weight", "expert_3_mean_weight", "expert_4_mean_weight",
         ]))
     else:
         sections.append("No SLAM experiment records exist. ATE, RPE, tracking coverage, SLAM FPS and MoE-vs-baseline overhead are unavailable.")
@@ -333,6 +394,7 @@ def write_report(config, output, rows, destination):
     evidence_root = Path("../generated-artifacts/logs")
     for label, filename in (
         ("Latest baseline native-build diagnostic", "baseline_build.log"),
+        ("User-approved compiler-compatible baseline build", "baseline_compat_build.log"),
         ("Untouched SLAM core: direct compiler diagnostic", "baseline_core_diagnostic.log"),
         ("Latest MoE native-build diagnostic", "moe_build.log"),
     ):
@@ -347,7 +409,7 @@ def write_report(config, output, rows, destination):
     sections.extend(errors or ["- See native build and experiment metadata for current verification status."])
     sections.extend([
         "- Original upstream CMake requests OpenCV 2/3; the default Replit native package is OpenCV 4. A minimal OpenCV 3.4.20 dependency build succeeded. The expanded legacy-module rebuild was stopped once the direct compiler diagnostic established an unrelated upstream allocator type error.",
-        "- GCC 16.2 rejects the original loop-closing map allocator: its pair uses `const KeyFrame*` instead of the map's `KeyFrame* const` key type. This report does not silently patch the supposedly unchanged baseline. The original source remains intact; no complete native SLAM executable or trajectory has been produced.",
+        "- GCC 16.2 rejects the pristine loop-closing map allocator: its pair uses `const KeyFrame*` instead of the map's `KeyFrame* const` key type. The user approved identical compile-only corrections in separate baseline/MoE copies. Original source remains intact; whether those copies executed successfully is shown by the actual run statuses above.",
         "- The direct compiler diagnostic supplied matching OpenCV 3.4.20 source headers for unused legacy umbrella declarations, discovered GLEW include paths, and force-included POSIX `unistd.h` through build flags. These do not change original tracking or mapping source.",
         "- The original System API does not expose geometric inlier flags; the frame-log `inliers` field remains empty rather than being fabricated from matched map-point counts.",
         "- The untouched baseline has no internal ORB stage timer. Its overall TrackRGBD latency is measured by the same C++ harness; unmeasured internal-stage fields remain empty.",
@@ -387,7 +449,7 @@ def main():
         latest[(record["mode"], record["condition"], record["split"])] = record
     rows = []
     for record in latest.values():
-        row = {key: record.get(key) for key in ("run_id", "mode", "condition", "split", "status", "error")}
+        row = {key: record.get(key) for key in ("run_id", "mode", "condition", "split", "source_variant", "actual_cpp_execution", "status", "error")}
         frame_log = Path(record["frame_log"])
         if frame_log.is_file():
             log = pd.read_csv(frame_log)
@@ -398,14 +460,29 @@ def main():
                 previous = log["tracking_state"].shift(1)
                 row["tracking_loss_events"] = int(((previous == 2) & (log["tracking_state"] == 3)).sum())
                 row["successful_relocalizations"] = int(((previous == 3) & (log["tracking_state"] == 2)).sum())
+                row["keypoints_mean"] = float(log["keypoints"].mean())
+                row["tracked_map_points_mean"] = float(log["tracked_map_points"].mean())
+                if record["mode"] == "moe" and log["expert_0"].notna().all() and log["expert_1"].notna().all():
+                    pairs = [tuple(sorted((int(a), int(b)))) for a, b in zip(log.expert_0, log.expert_1)]
+                    counts = pd.Series(pairs, dtype=object).value_counts()
+                    row["routing_unique_pairs"] = len(counts)
+                    row["routing_dominant_pair"] = "+".join(map(str, counts.index[0]))
+                    row["routing_dominant_pair_percent"] = 100 * int(counts.iloc[0]) / len(log)
+                    for expert in range(5):
+                        weights = sum(log[f"weight_{rank}"].where(log[f"expert_{rank}"] == expert, 0) for rank in (0, 1))
+                        row[f"expert_{expert}_mean_weight"] = float(weights.mean())
                 for stage in ("encoder_ms", "router_ms", "expert_0_ms", "expert_1_ms", "total_moe_ms", "orb_extraction_ms"):
                     if stage in log and log[stage].notna().any():
                         row.update(latency_statistics(log[stage], stage.removesuffix("_ms")))
                 plot_frame_series(log, record["run_id"], plots)
         execution = record.get("execution", {})
+        if "frame_count" in execution:
+            row["frames_processed"] = execution["frame_count"]
         if execution.get("sequence_wall_seconds_including_shutdown", 0) > 0:
             row["wall_fps"] = execution["frame_count"] / execution["sequence_wall_seconds_including_shutdown"]
             row["peak_rss_kib"] = execution.get("peak_rss_kib")
+            if row["peak_rss_kib"] is not None:
+                row["peak_rss_mib"] = row["peak_rss_kib"] / 1024
         if record.get("expected_frames", 0) > 0:
             trajectory_result, trajectories = evaluate_trajectory(
                 record["groundtruth"], record["trajectory"], record["expected_frames"],
@@ -428,6 +505,8 @@ def main():
         reference = baseline.get((row["condition"], row["split"]))
         if row["mode"] == "moe" and reference and row.get("tracking_mean_ms") is not None and reference.get("tracking_mean_ms") is not None:
             row["moe_overhead_mean_tracking_ms"] = row["tracking_mean_ms"] - reference["tracking_mean_ms"]
+        if row["mode"] == "moe" and reference and row.get("ate_rmse_m") is not None and reference.get("ate_rmse_m", 0) > 0:
+            row["ate_reduction_vs_baseline_percent"] = 100 * (reference["ate_rmse_m"] - row["ate_rmse_m"]) / reference["ate_rmse_m"]
     summary = pd.DataFrame(rows)
     if summary.empty:
         summary = pd.DataFrame(columns=["mode", "condition", "split", "status", "ate_rmse_m", "tracking_mean_ms"])

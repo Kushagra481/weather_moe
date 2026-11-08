@@ -17,7 +17,8 @@ target_include_directories(rgbd_benchmark PRIVATE
   "${ORB_ROOT}" "${ORB_ROOT}/include" "${CMAKE_CURRENT_SOURCE_DIR}"
   ${OpenCV_INCLUDE_DIRS} ${EIGEN3_INCLUDE_DIR} ${EIGEN3_INCLUDE_DIRS} ${Pangolin_INCLUDE_DIRS})
 target_link_libraries(rgbd_benchmark PRIVATE
-  "${ORB_ROOT}/lib/libORB_SLAM2.so" ${OpenCV_LIBS} ${Pangolin_LIBRARIES} Threads::Threads)
+  "${ORB_ROOT}/lib/libORB_SLAM2.so" "${ORB_ROOT}/Thirdparty/DBoW2/lib/libDBoW2.so"
+  ${OpenCV_LIBS} ${Pangolin_LIBRARIES} Threads::Threads)
 set_target_properties(rgbd_benchmark PROPERTIES
   BUILD_RPATH "${ORB_ROOT}/lib;${ORB_ROOT}/Thirdparty/DBoW2/lib;${ORB_ROOT}/Thirdparty/g2o/lib;${ONNXRUNTIME_ROOT}/lib")
 if(WEATHER_MOE)

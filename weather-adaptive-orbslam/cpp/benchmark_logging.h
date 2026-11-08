@@ -13,7 +13,7 @@ struct BenchmarkLog {
         output << "frame,timestamp,tracking_state,pose_valid,keypoints,tracked_map_points,inliers,"
                << "image_io_ms,tracking_ms,encoder_ms,router_ms,expert_0,expert_1,weight_0,weight_1,"
                << "expert_0_ms,expert_1_ms,total_moe_ms,orb_extraction_ms\n";
-        output << std::setprecision(10);
+        output << std::setprecision(17);
     }
     void append(int frame, double timestamp, int state, bool pose_valid, int keypoints,
                 int map_points, double io_ms, double tracking_ms,

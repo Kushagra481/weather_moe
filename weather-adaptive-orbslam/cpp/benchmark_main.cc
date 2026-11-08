@@ -1,5 +1,6 @@
 #include <System.h>
 #include <MapPoint.h>
+#include "Thirdparty/DBoW2/DUtils/Random.h"
 #include "benchmark_logging.h"
 #include <chrono>
 #include <fstream>
@@ -18,10 +19,13 @@ struct RGBDFrame { double timestamp; std::string rgb, depth; };
 
 int main(int argc, char** argv) {
     try {
-        if (argc != 8) {
-            std::cerr << "Usage: rgbd_benchmark VOCAB SETTINGS SEQUENCE ASSOCIATIONS OUTPUT_DIR MAX_FRAMES REALTIME_0_OR_1\n";
+        if (argc != 8 && argc != 9) {
+            std::cerr << "Usage: rgbd_benchmark VOCAB SETTINGS SEQUENCE ASSOCIATIONS OUTPUT_DIR MAX_FRAMES REALTIME_0_OR_1 [SEED]\n";
             return 2;
         }
+        const int seed = argc == 9 ? std::stoi(argv[8]) : 2026;
+        DUtils::Random::SeedRandOnce(seed);
+        cv::setRNGSeed(seed);
         std::ifstream associations(argv[4]);
         if (!associations) throw std::runtime_error("Cannot open RGB/depth associations");
         std::vector<RGBDFrame> frames;
@@ -79,8 +83,10 @@ int main(int argc, char** argv) {
             if (realtime && index + 1 < frames.size()) {
                 const double interval_ms =
                     (frames[index + 1].timestamp - frames[index].timestamp) * 1000.;
-                if (interval_ms > tracking_ms)
-                    std::this_thread::sleep_for(std::chrono::duration<double, std::milli>(interval_ms - tracking_ms));
+                const double frame_elapsed_ms =
+                    std::chrono::duration<double, std::milli>(Clock::now() - io_start).count();
+                if (interval_ms > frame_elapsed_ms)
+                    std::this_thread::sleep_for(std::chrono::duration<double, std::milli>(interval_ms - frame_elapsed_ms));
             }
         }
         // Shutdown drains asynchronous mapping/loop-closing and any running global BA.
@@ -93,7 +99,8 @@ int main(int argc, char** argv) {
         struct rusage usage{};
         getrusage(RUSAGE_SELF, &usage);
         std::ofstream metadata(output + "/execution.json");
-        metadata << "{\n  \"frame_count\": " << frames.size()
+        metadata << "{\n  \"random_seed\": " << seed
+                 << ",\n  \"frame_count\": " << frames.size()
                  << ",\n  \"tracked_frames\": " << successfully_tracked
                  << ",\n  \"initialization_seconds\": " << initialization_s
                  << ",\n  \"sequence_wall_seconds_including_shutdown\": " << wall_s

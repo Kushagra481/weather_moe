@@ -129,7 +129,14 @@ bash scripts/build_orbslam2.sh baseline
 bash scripts/build_orbslam2.sh moe
 ```
 
-The baseline uses the unchanged upstream library with an external headless
+By default, the build applies the user-approved compiler-only allocator correction
+identically in `ORB_SLAM2_baseline_compat/` and `ORB_SLAM2_moe/`. The pristine
+`ORB_SLAM2/` source remains byte-unchanged. Review
+`results/compiler_compatibility_{baseline,moe}.patch`; run metadata labels these
+as compiler-compatible ports, not byte-unmodified upstream executables.
+Set `COMPILER_COMPATIBILITY=0` to attempt a pristine build on an older toolchain.
+
+The baseline uses the original tracking, mapping and loop-closing algorithms with an external headless
 RGB-D benchmark driver. The modified source is copied to `ORB_SLAM2_moe/`;
 `results/integration.patch` is the reviewable diff. The patcher never overwrites
 an existing modified source tree. To intentionally regenerate, choose a fresh

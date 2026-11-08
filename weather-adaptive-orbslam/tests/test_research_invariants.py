@@ -92,6 +92,15 @@ class ResearchInvariantTests(unittest.TestCase):
     def test_vendored_baseline_sources_are_untouched(self):
         self.assertGreater(len(verify()["files"]), 100)
 
+    def test_compiler_only_allocator_correction_is_identical_in_both_copies(self):
+        from scripts.compiler_compatibility import OLD, NEW
+        original = Path("ORB_SLAM2/include/LoopClosing.h").read_text()
+        for directory in ("ORB_SLAM2_baseline_compat", "ORB_SLAM2_moe"):
+            if not (Path(directory) / ".compiler_compatibility.json").is_file():
+                self.skipTest("Both compiler-compatible copies are not yet prepared")
+            actual = (Path(directory) / "include/LoopClosing.h").read_text()
+            self.assertEqual(actual, original.replace(OLD, NEW, 1))
+
     def test_notebook_is_a_valid_script_driven_notebook(self):
         notebook = nbformat.read("notebooks/weather_moe_orbslam2.ipynb", as_version=4)
         nbformat.validate(notebook)

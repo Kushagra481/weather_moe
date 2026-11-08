@@ -1,3 +1,4 @@
 - [Vendored source provenance](vendored-source-provenance.md) — nested Git metadata can disappear; verify pinned upstream bytes rather than inheriting parent HEAD.
 - [ONNX export evaluation mode](onnx-export-eval-mode.md) — legacy export can restore a wrapper's training state onto shared submodules; force evaluation mode.
 - [Time-based RPE](evo-time-delta.md) — an available time-unit enum does not guarantee runtime support; preserve the stated timestamp-pairing protocol.
+- [Compiler compatibility policy](compiler-compatibility-policy.md) — preserve pristine upstream; identical compiler-only fixes in labelled baseline/MoE copies are user-approved.

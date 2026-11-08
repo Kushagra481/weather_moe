@@ -40,7 +40,7 @@ def environment(config):
         cache = executable.parent / "CMakeCache.txt"
         values = {}
         if cache.is_file():
-            wanted = {"OpenCV_DIR", "Pangolin_DIR", "Eigen3_DIR", "CMAKE_CXX_COMPILER", "CMAKE_CXX_STANDARD"}
+            wanted = {"OpenCV_DIR", "Pangolin_DIR", "Eigen3_DIR", "CMAKE_CXX_COMPILER", "CMAKE_CXX_STANDARD", "CMAKE_CXX_FLAGS"}
             for line in cache.read_text(errors="replace").splitlines():
                 if "=" in line and ":" in line and not line.startswith(("#", "//")):
                     key = line.split(":", 1)[0]
@@ -114,6 +114,10 @@ def main():
                 "execution_provider": benchmark["onnx_execution_provider"] if mode == "moe" else None,
                 "actual_cpp_execution": False,
             }
+            compatibility = Path("ORB_SLAM2_baseline_compat" if mode == "baseline" else "ORB_SLAM2_moe") / ".compiler_compatibility.json"
+            record["source_variant"] = "compiler_compatibility" if compatibility.is_file() else ("unmodified_upstream" if mode == "baseline" else "moe_integration")
+            if compatibility.is_file():
+                record["compiler_compatibility"] = json.loads(compatibility.read_text())
             try:
                 if not executable.is_file():
                     raise FileNotFoundError(f"Actual C++ binary is unavailable: {executable}")
@@ -158,7 +162,7 @@ def main():
                 command = [
                     str(executable), str(Path("ORB_SLAM2/Vocabulary/ORBvoc.txt").resolve()),
                     str(settings), str(sequence), str(association), str(run_dir),
-                    "0", "1" if benchmark["realtime_replay"] else "0",
+                    "0", "1" if benchmark["realtime_replay"] else "0", str(config["project"]["seed"]),
                 ]
                 record["command"] = command
                 record["binary_sha256"] = file_hash(executable)

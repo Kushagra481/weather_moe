@@ -1,10 +1,20 @@
 # Test results — weather-adaptive ORB-SLAM2
 
 This file contains only observed execution results. Missing SLAM trajectories are not replaced with inferred or simulated results.
+Unless otherwise stated, retained-evidence paths are relative to `weather-adaptive-orbslam/`.
+
+## Key findings from actual runs
+
+- Held-out ATE improved in 3/6 paired conditions and worsened in 3/6. These are single-run observations, not a consistent weather-robustness improvement.
+- Paired mean TrackRGBD latency differences (MoE minus baseline): 1.799 to 2.963 ms.
+- 14 actual native runs; 3012 RGB-D frame processings across repeated conditions/modes, not that many unique source frames.
+- Both versions tracked every frame in these runs. No tracking-coverage improvement is demonstrated by this test.
+- Full-sequence clean MoE results are **in-sample diagnostics**, because part of that sequence was used in training. Only the contiguous held-out rows are generalization tests.
+- The retained checkpoint is a short smoke-validation training run, not a converged production model. No industry-leading or statistically significant result is claimed.
 
 ## Research benchmark standards
 
-There is no universal industry-wide SLAM pass/fail accuracy or FPS threshold. This project specifies the established TUM RGB-D ATE/RPE protocol and the unchanged ORB-SLAM2 core as its intended primary comparator. A comparator that did not compile has no measured accuracy or throughput.
+There is no universal industry-wide SLAM pass/fail accuracy or FPS threshold. This project uses established TUM RGB-D ATE/RPE definitions and the original ORB-SLAM2 algorithms as its comparator. Current native results use explicitly labelled compiler-compatible ports. A comparator that did not execute has no measured accuracy or throughput.
 
 - ATE: timestamp association within 20 ms, rigid SE(3) alignment, translation errors in metres; **no scale correction** for RGB-D.
 - RPE: translation RMSE in metres and rotation RMSE in degrees over 1-second intervals, 10% interval tolerance, overlapping pairs. This is a stated TUM-style fixed-delta protocol, not an interchangeable comparison to papers with different RPE settings.
@@ -31,8 +41,13 @@ Published accuracy numbers are not copied into the measured-results table. No cl
 - Compiler: g++ (GCC) 16.2.0.
 - CUDA available to PyTorch: False; GPU: none detected.
 - Native C++ OpenCV and Pangolin versions must be taken from the build logs, not assumed to match the Python wheel versions.
+- Native baseline build: OpenCV unavailable; Pangolin 0.9.1; Eigen 3.4.0.
+- Native moe build: OpenCV unavailable; Pangolin 0.9.1; Eigen 3.4.0.
 - The benchmark explicitly uses BGR decoding (`Camera.RGB: 0`) in both modes, matching training and image preparation; intrinsics, distortion, depth scaling and ORB settings are otherwise identical.
 - Shared CPU/container timings are not isolated hardware measurements and must not be compared directly with other machines' latency.
+- Native experiments use separately labelled compiler-compatible baseline/MoE copies, with the same allocator type correction in both. This is an algorithm-preserving port, not a byte-unmodified upstream executable. Original upstream source remains intact.
+- Review `results/compiler_compatibility_baseline.patch` and `results/compiler_compatibility_moe.patch`. Actual run metadata records the source variant, executable hash, and compatibility manifest.
+- The driver seeds OpenCV and DUtils from the recorded experiment seed. Asynchronous mapping/loop-closing scheduling is not guaranteed bitwise deterministic.
 
 ## Dataset preparation
 
@@ -65,6 +80,7 @@ Router Top-2 label recall measures how many augmentation-supervised expert label
 - C++ uses split encoder/router graphs to time both stages independently, with the same trained parameters. It invokes exactly two expert sessions per frame.
 - CPU is explicitly requested by the current configuration; CUDA requests fail explicitly if that provider is not available.
 - Actual standalone native runtime: OpenCV 4.11.0, ONNX Runtime 1.23.2, provider CPUExecutionProvider.
+- Measurement context: This retained validation smoke run was collected while native dependency builds were active. Its resource-contended timings are not an isolated latency benchmark; later native sequence runs are separate measurements.
 
 Native smoke test: 100 real C++ ONNX inferences on one actual TUM frame, repeated. This is **not a video-sequence or SLAM benchmark**. Cold start is included in the 'all iterations' row.
 
@@ -79,22 +95,92 @@ Raw per-stage measurements and learned selected IDs/weights: `results/frame_logs
 
 `blocked` means the required native executable could not be launched; it is not an observed tracking failure. Such rows have no ATE, RPE, SLAM FPS, or tracking-robustness measurement.
 
-| mode | condition | split | status | ate_rmse_m | rpe_translation_rmse_m_1s | tracking_mean_ms | tracking_fps | tracked_frames_percent |
+| mode | condition | split | status | ate_rmse_m | rpe_translation_rmse_m_1s | rpe_rotation_rmse_deg_1s | tracked_frames_percent | trajectory_coverage_percent |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| baseline | clean | test | blocked | unavailable | unavailable | unavailable | unavailable | unavailable |
-| baseline | fog | test | blocked | unavailable | unavailable | unavailable | unavailable | unavailable |
-| baseline | low_light | test | blocked | unavailable | unavailable | unavailable | unavailable | unavailable |
-| baseline | motion_blur | test | blocked | unavailable | unavailable | unavailable | unavailable | unavailable |
-| baseline | rain_low_light | test | blocked | unavailable | unavailable | unavailable | unavailable | unavailable |
-| baseline | rain | test | blocked | unavailable | unavailable | unavailable | unavailable | unavailable |
-| moe | clean | test | blocked | unavailable | unavailable | unavailable | unavailable | unavailable |
-| moe | fog | test | blocked | unavailable | unavailable | unavailable | unavailable | unavailable |
-| moe | low_light | test | blocked | unavailable | unavailable | unavailable | unavailable | unavailable |
-| moe | motion_blur | test | blocked | unavailable | unavailable | unavailable | unavailable | unavailable |
-| moe | rain_low_light | test | blocked | unavailable | unavailable | unavailable | unavailable | unavailable |
-| moe | rain | test | blocked | unavailable | unavailable | unavailable | unavailable | unavailable |
+| baseline | clean | test | completed | 0.00618144 | 0.0107534 | 0.568799 | 100 | 100 |
+| baseline | fog | test | completed | 0.00589117 | 0.0098955 | 0.543755 | 100 | 100 |
+| baseline | low_light | test | completed | 0.00610221 | 0.0108255 | 0.579394 | 100 | 100 |
+| baseline | motion_blur | test | completed | 0.00651158 | 0.0112517 | 0.602137 | 100 | 100 |
+| baseline | rain_low_light | test | completed | 0.00615785 | 0.0104897 | 0.574248 | 100 | 100 |
+| baseline | rain | test | completed | 0.00594671 | 0.0101316 | 0.565324 | 100 | 100 |
+| moe | clean | test | completed | 0.00590921 | 0.0105645 | 0.559283 | 100 | 100 |
+| moe | fog | test | completed | 0.00614898 | 0.0109732 | 0.600165 | 100 | 100 |
+| moe | low_light | test | completed | 0.00685794 | 0.0118556 | 0.65008 | 100 | 100 |
+| moe | motion_blur | test | completed | 0.00595299 | 0.00989759 | 0.56161 | 100 | 100 |
+| moe | rain_low_light | test | completed | 0.00636948 | 0.0112449 | 0.595477 | 100 | 100 |
+| moe | rain | test | completed | 0.00580338 | 0.0103144 | 0.590582 | 100 | 100 |
+| baseline | clean | full | completed | 0.0102457 | 0.0164338 | 1.0263 | 100 | 99.7475 |
+| moe | clean | full | completed | 0.0097333 | 0.0155585 | 1.01622 | 100 | 99.7475 |
 
-**No successfully evaluated ORB-SLAM2 trajectory is available. There is no measured evidence yet that the MoE improves tracking accuracy, robustness or end-to-end SLAM latency.**
+### Tracking, recovery and feature counts
+
+Map-point match counts are not geometric inlier counts; unavailable inlier flags are not invented.
+
+| mode | condition | split | tracking_loss_events | successful_relocalizations | keypoints_mean | tracked_map_points_mean |
+| --- | --- | --- | --- | --- | --- | --- |
+| baseline | clean | test | 0 | 0 | 1006.24 | 439.916 |
+| baseline | fog | test | 0 | 0 | 1005.24 | 416.378 |
+| baseline | low_light | test | 0 | 0 | 1006.34 | 368.378 |
+| baseline | motion_blur | test | 0 | 0 | 1004.84 | 430.445 |
+| baseline | rain_low_light | test | 0 | 0 | 1006.12 | 319.277 |
+| baseline | rain | test | 0 | 0 | 1007.01 | 354.782 |
+| moe | clean | test | 0 | 0 | 1006.73 | 451.622 |
+| moe | fog | test | 0 | 0 | 1004.71 | 445.437 |
+| moe | low_light | test | 0 | 0 | 1006.39 | 396.345 |
+| moe | motion_blur | test | 0 | 0 | 1003.82 | 464.924 |
+| moe | rain_low_light | test | 0 | 0 | 1006.97 | 346.16 |
+| moe | rain | test | 0 | 0 | 1006.33 | 399.798 |
+| baseline | clean | full | 0 | 0 | 1005.96 | 380.362 |
+| moe | clean | full | 0 | 0 | 1005.79 | 392.167 |
+
+### End-to-end tracking latency and memory
+
+Times are milliseconds; peak RAM is MiB. These are TrackRGBD measurements, not standalone neural timings. Wall FPS includes pacing, I/O and shutdown.
+
+| mode | condition | split | tracking_mean_ms | tracking_median_ms | tracking_p90_ms | tracking_p95_ms | tracking_p99_ms | tracking_max_ms | tracking_fps | wall_fps | peak_rss_mib |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| baseline | clean | test | 14.5441 | 14.0288 | 15.5631 | 16.6302 | 25.4303 | 31.8999 | 68.7562 | 12.9691 | 466.84 |
+| baseline | fog | test | 13.4428 | 12.6357 | 15.7301 | 18.6297 | 25.9723 | 30.9441 | 74.3891 | 28.4782 | 465.992 |
+| baseline | low_light | test | 16.8069 | 16.324 | 19.7561 | 23.3222 | 27.515 | 37.893 | 59.4992 | 24.526 | 467.621 |
+| baseline | motion_blur | test | 13.541 | 13.1794 | 15.7632 | 17.6113 | 19.3274 | 21.6803 | 73.8499 | 27.44 | 465.57 |
+| baseline | rain_low_light | test | 15.4217 | 15.0585 | 16.8508 | 19.2793 | 20.8506 | 25.6321 | 64.8436 | 26.137 | 466.477 |
+| baseline | rain | test | 14.3244 | 13.552 | 16.5972 | 19.4989 | 24.0914 | 39.5207 | 69.8111 | 25.6723 | 466 |
+| moe | clean | test | 17.1549 | 16.329 | 18.8796 | 20.559 | 34.489 | 54.7062 | 58.2925 | 29.2505 | 496.922 |
+| moe | fog | test | 15.7605 | 14.5614 | 18.6509 | 23.1173 | 30.2022 | 48.8006 | 63.4496 | 29.6158 | 492.188 |
+| moe | low_light | test | 18.6056 | 18.1197 | 20.3099 | 22.042 | 26.5645 | 36.4552 | 53.7471 | 29.4856 | 495.328 |
+| moe | motion_blur | test | 15.8646 | 15.0512 | 16.9929 | 18.7895 | 27.5905 | 64.3522 | 63.0333 | 29.636 | 497 |
+| moe | rain_low_light | test | 18.3851 | 17.9322 | 19.5547 | 21.9368 | 27.4979 | 43.4961 | 54.3919 | 29.7211 | 493.777 |
+| moe | rain | test | 16.5854 | 16.3856 | 17.4738 | 18.3191 | 27.8033 | 40.0558 | 60.2939 | 29.8114 | 498.199 |
+| baseline | clean | full | 15.423 | 15.1366 | 17.5137 | 19.3959 | 22.9395 | 31.1991 | 64.8382 | 25.895 | 529.703 |
+| moe | clean | full | 17.8856 | 17.4435 | 19.8062 | 22.8389 | 28.7657 | 39.9551 | 55.911 | 29.4516 | 564.691 |
+
+### Measured MoE stages and paired baseline differences
+
+The tracking-time difference includes changes in downstream work and asynchronous scheduling; it is not identical to pure neural inference cost. Positive ATE reduction means lower error than the matching baseline; negative values mean worse error. Single-run differences are not statistical significance.
+
+| condition | split | encoder_mean_ms | router_mean_ms | expert_0_mean_ms | expert_1_mean_ms | total_moe_mean_ms | orb_extraction_mean_ms | moe_overhead_mean_tracking_ms | ate_reduction_vs_baseline_percent |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| clean | test | 1.1954 | 0.0409579 | 0.2354 | 0.227762 | 2.19229 | 7.88595 | 2.61074 | 4.404 |
+| fog | test | 1.25178 | 0.0404524 | 0.239491 | 0.23491 | 1.98555 | 6.7495 | 2.31771 | -4.37617 |
+| low_light | test | 1.13045 | 0.0456624 | 0.241757 | 0.235036 | 1.87246 | 10.1629 | 1.79869 | -12.3846 |
+| motion_blur | test | 1.18572 | 0.0449757 | 0.233668 | 0.225547 | 1.94704 | 6.79287 | 2.32363 | 8.57847 |
+| rain_low_light | test | 1.12008 | 0.0415268 | 0.23807 | 0.226084 | 1.82879 | 10.5799 | 2.96337 | -3.43681 |
+| rain | test | 1.23803 | 0.0435661 | 0.24586 | 0.224728 | 1.94724 | 8.26315 | 2.26106 | 2.41022 |
+| clean | full | 1.07296 | 0.0348328 | 0.236062 | 0.224743 | 1.86652 | 7.61472 | 2.46258 | 5.0014 |
+
+### Actual expert selection
+
+Expert-time columns above refer to selected rank 0/1, not fixed expert IDs. This table counts unordered selected pairs; mean sparse fusion weights are zero for experts not selected on a frame. Selection diversity alone does not establish expert specialization.
+
+| condition | split | routing_unique_pairs | routing_dominant_pair | routing_dominant_pair_percent | expert_0_mean_weight | expert_1_mean_weight | expert_2_mean_weight | expert_3_mean_weight | expert_4_mean_weight |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| clean | test | 1 | 1+3 | 100 | 0 | 0.552525 | 0 | 0.447475 | 0 |
+| fog | test | 2 | 1+2 | 68.0672 | 0 | 0.586147 | 0.285988 | 0.127865 | 0 |
+| low_light | test | 1 | 1+3 | 100 | 0 | 0.547035 | 0 | 0.452965 | 0 |
+| motion_blur | test | 1 | 1+3 | 100 | 0 | 0.554998 | 0 | 0.445002 | 0 |
+| rain_low_light | test | 1 | 1+3 | 100 | 0 | 0.545587 | 0 | 0.454413 | 0 |
+| rain | test | 1 | 1+3 | 100 | 0 | 0.552265 | 0 | 0.447735 | 0 |
+| clean | full | 1 | 1+3 | 100 | 0 | 0.5467 | 0 | 0.4533 | 0 |
 
 ## Failures, incomplete work and limitations
 
@@ -127,6 +213,35 @@ make[1]: *** [CMakeFiles/Makefile2:112: CMakeFiles/ORB_SLAM2.dir/rule] Error 2
 make: *** [Makefile:124: ORB_SLAM2] Error 2
 ```
 
+### User-approved compiler-compatible baseline build
+
+```text
+   62 |     typedef Eigen::Map<Matrix<double, D, D>, Matrix<double,D,D>::Flags & AlignedBit ? Aligned : Unaligned >  HessianBlockType;
+      |                                                                  ~~~~~~^~~~~~~~~~~~
+/nix/store/gbqqdl9r1xvcydlaaybhr4mfk8qkqivn-eigen-3.4.0-unstable-2022-05-19/include/eigen3/Eigen/src/Core/util/Constants.h:167:37: note: declared here
+  167 | EIGEN_DEPRECATED const unsigned int AlignedBit = 0x80;
+      |                                     ^~~~~~~~~~
+/home/runner/workspace/weather-adaptive-orbslam/ORB_SLAM2_baseline_compat/Thirdparty/g2o/g2o/types/../core/base_binary_edge.h: In instantiation of ‘class g2o::BaseBinaryEdge<2, Eigen::Matrix<double, 2, 1>, g2o::VertexSBAPointXYZ, g2o::VertexSE3Expmap>’:
+/home/runner/workspace/weather-adaptive-orbslam/ORB_SLAM2_baseline_compat/Thirdparty/g2o/g2o/types/types_six_dof_expmap.h:80:35:   required from here
+   80 | class  EdgeSE3ProjectXYZ: public  BaseBinaryEdge<2, Vector2d, VertexSBAPointXYZ, VertexSE3Expmap>{
+      |                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/workspace/weather-adaptive-orbslam/ORB_SLAM2_baseline_compat/Thirdparty/g2o/g2o/types/../core/base_binary_edge.h:59:80: warning: ‘Eigen::AlignedBit’ is deprecated [-Wdeprecated-declarations]
+   59 |       typedef Eigen::Map<Matrix<double, Di, Dj>, Matrix<double, Di, Dj>::Flags & AlignedBit ? Aligned : Unaligned > HessianBlockType;
+      |                                                                          ~~~~~~^~~~~~~~~~~~
+/nix/store/gbqqdl9r1xvcydlaaybhr4mfk8qkqivn-eigen-3.4.0-unstable-2022-05-19/include/eigen3/Eigen/src/Core/util/Constants.h:167:37: note: declared here
+  167 | EIGEN_DEPRECATED const unsigned int AlignedBit = 0x80;
+      |                                     ^~~~~~~~~~
+/home/runner/workspace/weather-adaptive-orbslam/ORB_SLAM2_baseline_compat/Thirdparty/g2o/g2o/types/../core/base_binary_edge.h:60:80: warning: ‘Eigen::AlignedBit’ is deprecated [-Wdeprecated-declarations]
+   60 |       typedef Eigen::Map<Matrix<double, Dj, Di>, Matrix<double, Dj, Di>::Flags & AlignedBit ? Aligned : Unaligned > HessianBlockTransposedType;
+      |                                                                          ~~~~~~^~~~~~~~~~~~
+/nix/store/gbqqdl9r1xvcydlaaybhr4mfk8qkqivn-eigen-3.4.0-unstable-2022-05-19/include/eigen3/Eigen/src/Core/util/Constants.h:167:37: note: declared here
+  167 | EIGEN_DEPRECATED const unsigned int AlignedBit = 0x80;
+      |                                     ^~~~~~~~~~
+[100%] Linking CXX executable rgbd_benchmark
+[100%] Built target rgbd_benchmark
+Native baseline binary: /home/runner/workspace/weather-adaptive-orbslam/../generated-artifacts/build/baseline/harness/rgbd_benchmark
+```
+
 ### Untouched SLAM core: direct compiler diagnostic
 
 ```text
@@ -156,30 +271,48 @@ make[1]: *** [CMakeFiles/Makefile2:112: CMakeFiles/ORB_SLAM2.dir/rule] Error 2
 make: *** [Makefile:124: ORB_SLAM2] Error 2
 ```
 
+### Latest MoE native-build diagnostic
+
+```text
+   62 |     typedef Eigen::Map<Matrix<double, D, D>, Matrix<double,D,D>::Flags & AlignedBit ? Aligned : Unaligned >  HessianBlockType;
+      |                                                                  ~~~~~~^~~~~~~~~~~~
+/nix/store/gbqqdl9r1xvcydlaaybhr4mfk8qkqivn-eigen-3.4.0-unstable-2022-05-19/include/eigen3/Eigen/src/Core/util/Constants.h:167:37: note: declared here
+  167 | EIGEN_DEPRECATED const unsigned int AlignedBit = 0x80;
+      |                                     ^~~~~~~~~~
+/home/runner/workspace/weather-adaptive-orbslam/ORB_SLAM2_moe/Thirdparty/g2o/g2o/types/../core/base_binary_edge.h: In instantiation of ‘class g2o::BaseBinaryEdge<2, Eigen::Matrix<double, 2, 1>, g2o::VertexSBAPointXYZ, g2o::VertexSE3Expmap>’:
+/home/runner/workspace/weather-adaptive-orbslam/ORB_SLAM2_moe/Thirdparty/g2o/g2o/types/types_six_dof_expmap.h:80:35:   required from here
+   80 | class  EdgeSE3ProjectXYZ: public  BaseBinaryEdge<2, Vector2d, VertexSBAPointXYZ, VertexSE3Expmap>{
+      |                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/workspace/weather-adaptive-orbslam/ORB_SLAM2_moe/Thirdparty/g2o/g2o/types/../core/base_binary_edge.h:59:80: warning: ‘Eigen::AlignedBit’ is deprecated [-Wdeprecated-declarations]
+   59 |       typedef Eigen::Map<Matrix<double, Di, Dj>, Matrix<double, Di, Dj>::Flags & AlignedBit ? Aligned : Unaligned > HessianBlockType;
+      |                                                                          ~~~~~~^~~~~~~~~~~~
+/nix/store/gbqqdl9r1xvcydlaaybhr4mfk8qkqivn-eigen-3.4.0-unstable-2022-05-19/include/eigen3/Eigen/src/Core/util/Constants.h:167:37: note: declared here
+  167 | EIGEN_DEPRECATED const unsigned int AlignedBit = 0x80;
+      |                                     ^~~~~~~~~~
+/home/runner/workspace/weather-adaptive-orbslam/ORB_SLAM2_moe/Thirdparty/g2o/g2o/types/../core/base_binary_edge.h:60:80: warning: ‘Eigen::AlignedBit’ is deprecated [-Wdeprecated-declarations]
+   60 |       typedef Eigen::Map<Matrix<double, Dj, Di>, Matrix<double, Dj, Di>::Flags & AlignedBit ? Aligned : Unaligned > HessianBlockTransposedType;
+      |                                                                          ~~~~~~^~~~~~~~~~~~
+/nix/store/gbqqdl9r1xvcydlaaybhr4mfk8qkqivn-eigen-3.4.0-unstable-2022-05-19/include/eigen3/Eigen/src/Core/util/Constants.h:167:37: note: declared here
+  167 | EIGEN_DEPRECATED const unsigned int AlignedBit = 0x80;
+      |                                     ^~~~~~~~~~
+[100%] Linking CXX executable rgbd_benchmark
+[100%] Built target rgbd_benchmark
+Native moe binary: /home/runner/workspace/weather-adaptive-orbslam/../generated-artifacts/build/moe/harness/rgbd_benchmark
+```
+
 ### Research-invariant test evidence
 
 ```text
 
 ----------------------------------------------------------------------
-Ran 11 tests in 0.240s
+Ran 12 tests in 1.600s
 
 OK
 ```
 
-- `baseline / clean`: FileNotFoundError: Actual C++ binary is unavailable: /home/runner/workspace/generated-artifacts/build/baseline/harness/rgbd_benchmark
-- `baseline / fog`: FileNotFoundError: Actual C++ binary is unavailable: /home/runner/workspace/generated-artifacts/build/baseline/harness/rgbd_benchmark
-- `baseline / low_light`: FileNotFoundError: Actual C++ binary is unavailable: /home/runner/workspace/generated-artifacts/build/baseline/harness/rgbd_benchmark
-- `baseline / motion_blur`: FileNotFoundError: Actual C++ binary is unavailable: /home/runner/workspace/generated-artifacts/build/baseline/harness/rgbd_benchmark
-- `baseline / rain_low_light`: FileNotFoundError: Actual C++ binary is unavailable: /home/runner/workspace/generated-artifacts/build/baseline/harness/rgbd_benchmark
-- `baseline / rain`: FileNotFoundError: Actual C++ binary is unavailable: /home/runner/workspace/generated-artifacts/build/baseline/harness/rgbd_benchmark
-- `moe / clean`: FileNotFoundError: Actual C++ binary is unavailable: /home/runner/workspace/generated-artifacts/build/moe/harness/rgbd_benchmark
-- `moe / fog`: FileNotFoundError: Actual C++ binary is unavailable: /home/runner/workspace/generated-artifacts/build/moe/harness/rgbd_benchmark
-- `moe / low_light`: FileNotFoundError: Actual C++ binary is unavailable: /home/runner/workspace/generated-artifacts/build/moe/harness/rgbd_benchmark
-- `moe / motion_blur`: FileNotFoundError: Actual C++ binary is unavailable: /home/runner/workspace/generated-artifacts/build/moe/harness/rgbd_benchmark
-- `moe / rain_low_light`: FileNotFoundError: Actual C++ binary is unavailable: /home/runner/workspace/generated-artifacts/build/moe/harness/rgbd_benchmark
-- `moe / rain`: FileNotFoundError: Actual C++ binary is unavailable: /home/runner/workspace/generated-artifacts/build/moe/harness/rgbd_benchmark
+- See native build and experiment metadata for current verification status.
 - Original upstream CMake requests OpenCV 2/3; the default Replit native package is OpenCV 4. A minimal OpenCV 3.4.20 dependency build succeeded. The expanded legacy-module rebuild was stopped once the direct compiler diagnostic established an unrelated upstream allocator type error.
-- GCC 16.2 rejects the original loop-closing map allocator: its pair uses `const KeyFrame*` instead of the map's `KeyFrame* const` key type. This report does not silently patch the supposedly unchanged baseline. The original source remains intact; no complete native SLAM executable or trajectory has been produced.
+- GCC 16.2 rejects the pristine loop-closing map allocator: its pair uses `const KeyFrame*` instead of the map's `KeyFrame* const` key type. The user approved identical compile-only corrections in separate baseline/MoE copies. Original source remains intact; whether those copies executed successfully is shown by the actual run statuses above.
 - The direct compiler diagnostic supplied matching OpenCV 3.4.20 source headers for unused legacy umbrella declarations, discovered GLEW include paths, and force-included POSIX `unistd.h` through build flags. These do not change original tracking or mapping source.
 - The original System API does not expose geometric inlier flags; the frame-log `inliers` field remains empty rather than being fabricated from matched map-point counts.
 - The untouched baseline has no internal ORB stage timer. Its overall TrackRGBD latency is measured by the same C++ harness; unmeasured internal-stage fields remain empty.
